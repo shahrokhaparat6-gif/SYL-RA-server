@@ -211,12 +211,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="brand-icon">Ø</div>
 <div class="brand-name">SYLØRA<small>WORKSPACE MESSENGER</small></div>
 </div>
-<h2>خوش آمدید 👋</h2>
-<p>برای ورود به فضای کاری خود، اطلاعاتتان را وارد کنید.</p>
-<div class="field"><label for="phone">شماره تلفن</label><input id="phone" placeholder="شماره تلفن" inputmode="tel" required></div>
-<div class="field"><label for="password">رمز عبور</label><input id="password" type="password" placeholder="رمز عبور خود را وارد کنید" required></div>
-<button class="primary-btn" type="submit">ورود به حساب</button>
-<div class="login-note">نسخه آزمایشی · ورود نمایشی</div>
+<h2>به SYLØRA خوش آمدید 👋</h2>
+<p>برای شروع، نامی را که می‌خواهید دیگران در فضای کاری ببینند وارد کنید.</p>
+<div class="field"><label for="firstName">نام شما</label><input id="firstName" placeholder="نام خود را وارد کنید" maxlength="40" autocomplete="name" required></div>
+<button class="primary-btn" type="submit">شروع و ورود به فضای کاری</button>
+<div class="login-note">نام شما و اطلاعات فضای کاری روی همین دستگاه ذخیره می‌شود.</div>
 </form>
 </div>
 
@@ -251,7 +250,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 <section class="chat-area" id="main">
 <div style="margin:auto;text-align:center;color:var(--muted)">
-<div style="font-size:48px;margin-bottom:17px;color:var(--primary)">Ø</div>
+<div style="font-size:48px;margin-bottom:17px;color:var(--primary)">✦</div>
 <b>به فضای کاری خوش آمدید</b>
 <p style="font-size:12px;margin-top:11px">برای شروع، یک گفتگو یا پروژه را انتخاب کنید.</p>
 </div>
@@ -259,7 +258,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 <aside class="info-panel" id="info">
 <div style="margin-top:35px;color:var(--muted);text-align:center">
-<div style="font-size:38px;color:var(--primary)">Ø</div>
+<div style="font-size:38px;color:var(--primary)">✦</div>
 <p>اطلاعات گفتگو</p>
 </div>
 </aside>
@@ -280,25 +279,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 </div>
 </div>
 
-<input type="file" id="memberPhotoInput" accept="image/png,image/jpeg,image/webp" class="hidden">
-<input type="file" id="imageInput" accept="image/*" class="hidden">
-<input type="file" id="videoInput" accept="video/*" class="hidden">
-<input type="file" id="fileInput" class="hidden">
-<input type="file" id="chatPhotoInput" accept="image/png,image/jpeg,image/webp" class="hidden">
-
-<div id="createMenu" class="create-menu hidden">
-<button onclick="openCreateDialog('group')">👥 ساخت گروه جدید</button>
-<button onclick="openCreateDialog('channel')">📢 ساخت کانال جدید</button>
+<div id="contactModal" class="contact-modal hidden">
+<div class="contact-card" id="contactCard"></div>
 </div>
 
-<div id="createModal" class="create-modal hidden" onclick="if(event.target===this)closeCreateDialog()">
+<div id="createModal" class="create-modal hidden">
 <div class="create-card">
-<h3 id="createTitle">ساخت گروه جدید</h3>
-<div class="field"><label>نام</label><input id="newChatName" maxlength="45" placeholder="نام گروه یا کانال"></div>
-<div class="field"><label>توضیحات</label><textarea id="newChatDescription" maxlength="220" placeholder="توضیح کوتاه"></textarea></div>
-<div class="field"><label>عکس گروه یا کانال</label><input type="file" id="newChatPhoto" accept="image/png,image/jpeg,image/webp"></div>
-<div id="memberChoices" class="field"><label>انتخاب اعضا</label><div id="memberChoiceList"></div></div>
-<div class="channel-note">گفتگوها در این نسخه آزمایشی داخل همین مرورگر ذخیره می‌شوند.</div>
+<h3 id="createTitle">ساخت گفتگو</h3>
+<div class="field"><label for="newChatName">نام</label><input id="newChatName" placeholder="نام گروه یا کانال"></div>
+<div class="field"><label for="newChatDescription">توضیحات</label><textarea id="newChatDescription" rows="3"></textarea></div>
+<div class="field"><label for="newChatPhoto">عکس</label><input id="newChatPhoto" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div id="memberChoices">
+<p>اعضای گروه</p>
+<div id="memberChoiceList"></div>
+</div>
 <div class="profile-actions">
 <button onclick="closeCreateDialog()">انصراف</button>
 <button class="save-profile" onclick="createConversation()">ساخت</button>
@@ -306,30 +300,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 </div>
 </div>
 
-<div id="contactModal" class="contact-modal hidden" onclick="if(event.target===this)closeContactProfile()">
-<div class="contact-card" id="contactCard"></div>
+<div id="createMenu" class="create-menu hidden">
+<button onclick="openCreateDialog('group')">👥 گروه جدید</button>
+<button onclick="openCreateDialog('channel')">📢 کانال جدید</button>
 </div>
 
-<div id="videoCaptionModal" class="video-caption-box hidden">
-<div class="video-caption-card">
-<h3 id="mediaCaptionTitle">متن همراه فایل</h3>
-<p class="subtitle">توضیحات فایل را بنویس.</p>
-<textarea id="videoCaptionInput" placeholder="متن یا توضیحات..."></textarea>
-<div class="video-caption-actions">
-<button onclick="cancelVideoCaption()">لغو</button>
-<button class="primary-btn" id="mediaCaptionSubmit" onclick="confirmVideoCaption()">ارسال</button>
-</div>
-</div>
-</div>
+<input type="file" id="memberPhotoInput" accept="image/png,image/jpeg,image/webp" class="hidden">
 
 <div id="call" class="hidden">
-<div class="call-avatar" id="callAvatar">م</div>
-<h2 id="callName" style="margin:0"></h2>
-<div id="callStatus">تماس آزمایشی</div>
-<video id="callVideo" autoplay muted playsinline class="hidden"></video>
+<div class="call-avatar" id="callAvatar">👤</div>
+<h3 id="callName">تماس</h3>
+<div id="callStatus">در حال اتصال...</div>
+<video id="localVideo" autoplay muted playsinline></video>
+<video id="remoteVideo" autoplay playsinline></video>
 <div class="call-buttons">
 <button onclick="toggleMute()">🎙</button>
-<button class="end-call" onclick="endCall()">📞</button>
+<button onclick="toggleVideo()">📹</button>
+<button class="end-call" onclick="endCall()">☎</button>
 </div>
 </div>
 
@@ -339,21 +326,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 "use strict";
 
 const $ = selector => document.querySelector(selector);
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[char]));
-const getTime = () => new Date().toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});
-const COLORS=["#e5534b","#2b7de9","#1f9d6b","#d98a1c","#8a5cf0","#d9487f"];
-
-function storageGet(key,fallback=null){
+const storageGet=(key,fallback=null)=>{
 try{
 const value=localStorage.getItem(key);
 return value===null?fallback:value;
-}catch(error){return fallback;}
-}
-function storageSet(key,value){
-try{localStorage.setItem(key,value);return true;}
-catch(error){console.warn(error);return false;}
+}catch(e){return fallback;}
+};
+const storageSet=(key,value)=>{
+try{localStorage.setItem(key,value);}
+catch(e){console.warn("Storage error:",e);}
+};
+
+const COLORS=["#7568e8","#249d83","#dc8a52","#d45d83","#488bd4","#8a68bd"];
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
 }
 function toast(message){
 const el=$("#toast");
@@ -390,7 +378,7 @@ let profileDB=null;
 
 let currentUser={
 id:storageGet("madar-user-id")||("u_"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
-name:storageGet("madar-profile-name","مدیر شرکت"),
+name:storageGet("madar-profile-name",""),
 photo:""
 };
 storageSet("madar-user-id",currentUser.id);
@@ -424,7 +412,6 @@ storageSet("madar-member-status",JSON.stringify(memberStatus));
 storageSet("madar-contact-photos",JSON.stringify(contactPhotos));
 storageSet("madar-projects",JSON.stringify(projects));
 }
-
 
 function displayName(name){return aliases[name]||name;}
 function memberIsOnline(name){
@@ -461,7 +448,6 @@ Number(c.id)||0,
 ...c.messages.map(m=>Number(m.id)||0)
 ]))+1;
 
-
 function saveChats(){storageSet("madar-chats",JSON.stringify(chats));}
 
 function chatAvatarHTML(chat,small=false){
@@ -484,6 +470,7 @@ if(!c.group&&!c.channel&&c.name!==currentUser.name)names.add(c.name);
 });
 return [...names].sort((a,b)=>displayName(a).localeCompare(displayName(b),"fa"));
 }
+
 /* پایگاه داده عکس پروفایل */
 function openProfileDB(){
 return new Promise((resolve,reject)=>{
@@ -528,7 +515,7 @@ tx.onerror=()=>reject(tx.error);
 async function loadProfile(){
 try{
 await openProfileDB();
-currentUser.name=storageGet("madar-profile-name","مدیر شرکت");
+currentUser.name=storageGet("madar-profile-name","");
 currentUser.photo=await readFromDB("photo")||"";
 }catch(e){
 console.warn("Profile loading:",e);
@@ -607,9 +594,21 @@ e.target.value="";
 /* ورود و پوسته */
 function login(event){
 event.preventDefault();
+const name=$("#firstName").value.trim();
+if(name.length<2){toast("نام باید حداقل دو حرف داشته باشد.");return;}
+currentUser.name=name;
+storageSet("madar-profile-name",name);
+enterWorkspace();
+}
+function enterWorkspace(){
 $("#login").classList.add("hidden");
 $("#app").classList.remove("hidden");
 loadProfile().then(()=>{
+if(!currentUser.name){
+$("#app").classList.add("hidden");
+$("#login").classList.remove("hidden");
+return;
+}
 memberStatus[currentUser.name]={online:true,lastSeen:""};
 persistTools();
 drawList();
@@ -997,504 +996,301 @@ ${memberAvatar(n)}
 </div>
 </div>`).join("")}
 </div>
-
-<div class="info-section">
-<h4>مدیریت گفتگو</h4>
 ${isChatCreator(chat)?`
-<button class="tool-btn" style="width:100%;margin-bottom:8px" onclick="renameChat()">تغییر نام</button>
-<button class="tool-btn" style="width:100%;margin-bottom:8px" onclick="changeChatPhoto()">تغییر عکس</button>
-<button class="tool-btn" style="width:100%;margin-bottom:8px" onclick="addChatMember()">افزودن عضو</button>
-<button class="tool-btn" style="width:100%;margin-bottom:8px" onclick="removeChatMember()">حذف عضو</button>
-<button class="tool-btn" style="width:100%;background:var(--red);color:white" onclick="deleteChat()">حذف گفتگو</button>
-`:'<div class="subtitle">مدیریت این گفتگو در اختیار سازنده آن است.</div>'}
-</div>`;
+<div class="info-section">
+<h4>مدیریت</h4>
+<button class="tool-btn" onclick="renameChat()">✎ تغییر نام گفتگو</button>
+<button class="tool-btn" onclick="addChatMembers()">＋ افزودن عضو</button>
+<button class="tool-btn" onclick="deleteChat()">🗑 حذف گفتگو</button>
+</div>`:""}`;
 }
-
 function renameChat(){
 const chat=chats.find(c=>c.id===currentChat);
 if(!chat||!isChatCreator(chat))return;
 const name=prompt("نام جدید:",chat.name);
 if(!name||name.trim().length<2)return;
 chat.name=name.trim();
-saveChats();openChat(chat.id);openInfo();
+saveChats();drawList();openInfo();
 }
-function changeChatPhoto(){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat||!isChatCreator(chat))return;
-const input=$("#chatPhotoInput");
-input.dataset.chatId=String(chat.id);
-input.value="";
-input.click();
-}
-$("#chatPhotoInput").addEventListener("change",async event=>{
-const file=event.target.files[0];
-const id=Number(event.target.dataset.chatId);
-if(!file)return;
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>2*1024*1024){
-toast("عکس باید JPG، PNG یا WEBP و حداکثر ۲ مگابایت باشد.");
-event.target.value="";
-return;
-}
-const chat=chats.find(c=>c.id===id);
-if(!chat||!isChatCreator(chat))return;
-try{
-chat.photo=await readImageAsDataURL(file);
-saveChats();
-if(currentChat===id)openChat(id);
-drawList();
-toast("عکس گفتگو تغییر کرد.");
-}catch(e){toast("خواندن عکس ناموفق بود.");}
-event.target.value="";
-});
-
-function addChatMember(){
+function addChatMembers(){
 const chat=chats.find(c=>c.id===currentChat);
 if(!chat||!isChatCreator(chat))return;
 const available=getMembers().filter(n=>!(chat.members||[]).includes(n));
-if(!available.length){toast("عضو جدیدی برای افزودن وجود ندارد.");return;}
-const name=prompt("نام دقیق عضو را وارد کن:\n"+available.join("\n"));
-if(!name||!available.includes(name))return;
-chat.members.push(name);
-saveChats();openInfo();toast("عضو اضافه شد.");
-}
-function removeChatMember(){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat||!isChatCreator(chat))return;
-const available=(chat.members||[]).filter(n=>n!==currentUser.name);
-if(!available.length){toast("عضوی برای حذف وجود ندارد.");return;}
-const name=prompt("نام دقیق عضو را وارد کن:\n"+available.join("\n"));
-if(!name||!available.includes(name))return;
-chat.members=chat.members.filter(n=>n!==name);
-saveChats();openInfo();toast("عضو حذف شد.");
+if(!available.length){toast("عضو دیگری برای افزودن وجود ندارد.");return;}
+const selected=prompt("نام اعضا را با ویرگول جدا کن:\n"+available.join("، "));
+if(!selected)return;
+selected.split(/[,،]/).map(n=>n.trim()).filter(Boolean).forEach(n=>{
+if(available.includes(n)&&!chat.members.includes(n))chat.members.push(n);
+});
+saveChats();openInfo();
 }
 function deleteChat(){
 const chat=chats.find(c=>c.id===currentChat);
 if(!chat||!isChatCreator(chat))return;
 if(!confirm("این گفتگو حذف شود؟"))return;
 chats=chats.filter(c=>c.id!==currentChat);
-saveChats();
-currentChat=null;
-$("#app").classList.remove("info-open","chat-open");
+currentChat=null;saveChats();drawList();
 $("#main").innerHTML='<div style="margin:auto;text-align:center;color:var(--muted)">گفتگو حذف شد.</div>';
-drawList();
+$("#app").classList.remove("info-open");
 }
 
-/* بازکردن گفتگو */
+/* بازکردن گفتگو و پیام‌ها */
 function openChat(id){
 const chat=chats.find(c=>c.id===id);
 if(!chat)return;
 currentChat=id;
-currentTab=1;
-$("#app").classList.add("chat-open");
-$("#app").classList.remove("info-open");
 chat.unread=0;
+$("#app").classList.add("chat-open");
 saveChats();
-
+drawList();
+drawMessages();
+}
+function drawMessages(){
+const chat=chats.find(c=>c.id===currentChat);
+if(!chat)return;
 $("#main").innerHTML=`
 <div class="chat-header">
-<button class="icon-btn back-btn" onclick="closeChat()">→</button>
+<button class="icon-btn back-btn" onclick="backToList()">‹</button>
 ${chatAvatarHTML(chat,true)}
 <div class="chat-info">
 <b>${escapeHTML(displayName(chat.name))}</b>
-<small>${chat.group?"گروه · "+chat.members.length+" عضو":chat.channel?"کانال":escapeHTML(lastSeenText(chat.name))}</small>
+<small>${chat.channel?"کانال":chat.group?"گروه":memberIsOnline(chat.name)?"آنلاین":"گفتگوی خصوصی"}</small>
 </div>
 <div class="header-actions">
-<button class="icon-btn" onclick="startCall(false)" title="تماس صوتی">📞</button>
-<button class="icon-btn" onclick="startCall(true)" title="تماس تصویری">📹</button>
-<button class="icon-btn" onclick="openInfo()" title="اطلاعات گفتگو">ⓘ</button>
+<button class="icon-btn" onclick="startCall('audio')">☎</button>
+<button class="icon-btn" onclick="startCall('video')">📹</button>
+<button class="icon-btn" onclick="openInfo()">ⓘ</button>
 </div>
 </div>
-
-<div class="messages" id="messages"></div>
-
-<div class="composer">
-<div id="editingBar" class="editing-bar hidden">
-در حال ویرایش پیام
-<button onclick="cancelEdit()">لغو</button>
-</div>
-<div id="replyPreview" class="reply-preview hidden">
-<span id="replyPreviewText"></span>
-<button onclick="cancelReply()">✕</button>
-</div>
-<div class="composer-row">
-<button class="icon-btn" onclick="toggleAttachMenu()">＋</button>
-<button class="icon-btn" onclick="toggleEmoji()" title="ایموجی">☺</button>
-<input id="messageInput" class="message-input" placeholder="پیام خود را بنویسید..."
-onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"
-oninput="updateComposer()">
-<button class="icon-btn" id="micButton" onclick="toggleRecording()">🎙</button>
-<button class="icon-btn send-btn hidden" id="sendButton" onclick="sendMessage()">➤</button>
-
-<div id="attachMenu" class="attach-menu hidden">
-<button onclick="selectFile('imageInput')">🖼 ارسال عکس</button>
-<button onclick="selectFile('videoInput')">🎬 ارسال ویدیو</button>
-<button onclick="selectFile('fileInput')">📎 ارسال فایل</button>
-</div>
-
-<div id="emojiPanel" class="emoji-panel hidden">
-${["😀","😂","🥰","😍","😎","🤔","😢","😭","😡","👍","👎","👏","🙏","❤️","🔥","🎉","✅","❌","💯","🚀","⭐","💡","📌","🤝","😊","😅","😉","🥳","💪","🌹","✨","💙","💚","💜","🤣","🙃","😴","🤗","😮","😇","🫡"].map(e=>`<button onclick="insertEmoji('${e}')">${e}</button>`).join("")}
-</div>
-</div>
-</div>`;
-
-drawMessages();
-drawList();
-}
-function closeChat(){
-$("#app").classList.remove("chat-open");
-currentChat=null;
-}
-
-/* نمایش پیام‌ها */
-function drawMessages(){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat||!$("#messages"))return;
-
-$("#messages").innerHTML=`
+<div class="messages" id="messages">
 <div class="day-divider">امروز</div>
-${chat.messages.map(m=>`
-<div class="message ${m.mine?"mine":""}" id="msg-${m.id}">
-${!m.mine&&chat.group?`<div class="sender">${escapeHTML(m.sender||chat.name)}</div>`:""}
-
-${m.replyTo?`
-<div class="reply-quote" onclick="jumpToMessage(${m.replyTo})">
-<b>${escapeHTML(m.replySender||"پاسخ به پیام")}</b>
-<div>${escapeHTML(m.replyText||"")}</div>
-</div>`:""}
-
-<div class="message-actions">
-<button title="پاسخ" onclick="replyMessage(${m.id})">↩</button>
-${m.mine?`
-<button title="ویرایش" onclick="editMessage(${m.id})">✎</button>
-<button title="حذف" onclick="deleteMessage(${m.id})">🗑</button>`:""}
-<button title="کپی" onclick="copyMessage(${m.id})">⧉</button>
+${chat.messages.map(message=>messageHTML(message,chat)).join("")}
 </div>
-
-${m.type==="image"?`<img src="${m.url}" alt="تصویر" style="max-width:100%;max-height:300px;border-radius:10px">`:""}
-${m.type==="video"?`<video src="${m.url}" controls style="max-width:100%;max-height:300px;border-radius:10px"></video>`:""}
-${m.type==="audio"?`<audio src="${m.url}" controls></audio>`:""}
-${m.type==="file"?`<a href="${m.url}" download="${escapeHTML(m.name)}">📎 ${escapeHTML(m.name)}</a>`:""}
-${m.text?`<div class="message-text">${escapeHTML(m.text)}</div>`:""}
-<div class="message-meta">${m.edited?"ویرایش‌شده · ":""}${escapeHTML(m.time||"")}</div>
-</div>`).join("")}`;
-
+<div class="composer">
+<div id="editingBar" class="editing-bar hidden"><span>در حال ویرایش پیام</span><button onclick="cancelEdit()">✕</button></div>
+<div id="replyPreview" class="reply-preview hidden"></div>
+<div class="composer-row">
+<button class="icon-btn" title="پیوست" onclick="toggleAttachMenu()">＋</button>
+<button class="icon-btn" title="ایموجی" onclick="toggleEmojiPanel()">☺</button>
+<input id="messageInput" class="message-input" placeholder="پیام بنویس..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="icon-btn send-btn" onclick="sendMessage()">➤</button>
+</div>
+<div id="attachMenu" class="attach-menu hidden">
+<button onclick="chooseAttachment('image')">🖼 عکس</button>
+<button onclick="chooseAttachment('video')">🎬 ویدیو</button>
+<button onclick="chooseAttachment('file')">📎 فایل</button>
+<button onclick="recordAudio()">🎙 ضبط صدا</button>
+</div>
+<div id="emojiPanel" class="emoji-panel hidden">
+${["😀","😂","😍","🥰","😎","🤔","😭","🔥","❤️","👍","👎","🎉","👏","🙏","💯","✨","🚀","💜","😅","🙌","😉","🤝","💡","⭐"].map(e=>`<button onclick="insertEmoji('${e}')">${e}</button>`).join("")}
+</div>
+<input type="file" id="attachmentInput" class="hidden">
+</div>`;
+$("#attachmentInput").addEventListener("change",handleAttachment);
 $("#messages").scrollTop=$("#messages").scrollHeight;
 }
-
-function jumpToMessage(id){
-const el=$("#msg-"+id);
-if(!el){toast("پیام موردنظر پیدا نشد.");return;}
-el.scrollIntoView({behavior:"smooth",block:"center"});
-el.classList.add("message-highlight");
-setTimeout(()=>el.classList.remove("message-highlight"),1600);
+function backToList(){
+$("#app").classList.remove("chat-open");
 }
-
-async function copyMessage(id){
-const chat=chats.find(c=>c.id===currentChat);
-const message=chat?.messages.find(m=>m.id===id);
-if(!message)return;
-const text=message.text||message.name||"";
-try{
-await navigator.clipboard.writeText(text);
-toast("متن کپی شد.");
-}catch(e){toast("کپی خودکار در این مرورگر در دسترس نیست.");}
-}
-
-/* پاسخ به پیام */
-function replyMessage(id){
-const chat=chats.find(c=>c.id===currentChat);
-const message=chat?.messages.find(m=>m.id===id);
-if(!message)return;
-
-replyingTo={
-id:message.id,
-text:message.text||(message.type==="image"?"عکس":message.type==="video"?"ویدیو":message.type==="audio"?"پیام صوتی":message.name||"فایل"),
-sender:message.mine?currentUser.name:(message.sender||chat.name)
-};
-$("#replyPreviewText").textContent=replyingTo.sender+" · "+replyingTo.text;
-$("#replyPreview").classList.remove("hidden");
-$("#messageInput").focus();
-}
-function cancelReply(){
-replyingTo=null;
-if($("#replyPreview"))$("#replyPreview").classList.add("hidden");
-}
-function toggleEmoji(){$("#emojiPanel").classList.toggle("hidden");}
-function insertEmoji(emoji){
-const input=$("#messageInput");
-input.value+=emoji;
-input.focus();
-updateComposer();
-}
-
-/* ارسال، ویرایش و حذف پیام */
-function sendMessage(){
-const input=$("#messageInput");
-const text=input.value.trim();
-if(!text)return;
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat)return;
-
-if(editingMessage!==null){
-const message=chat.messages.find(m=>m.id===editingMessage);
-if(message){
-message.text=text;
-message.edited=true;
-saveChats();
-}
-cancelEdit();
-drawMessages();
-drawList();
-return;
-}
-
-const replyData=replyingTo?{
-replyTo:replyingTo.id,
-replyText:replyingTo.text,
-replySender:replyingTo.sender
-}:{};
-
-input.value="";
-updateComposer();
-cancelReply();
-$("#emojiPanel").classList.add("hidden");
-
-addMessage({
-mine:true,
-text,
-sender:currentUser.name,
-...replyData
-});
+function messageHTML(message,chat){
+return `
+<div class="message ${message.mine?"mine":""}" id="message-${message.id}">
+${message.sender&&!message.mine?`<div class="sender">${escapeHTML(message.sender)}</div>`:""}
+${message.reply?`<div class="reply-quote" onclick="jumpToMessage(${message.reply.id})"><b>${escapeHTML(message.reply.sender||"پیام")}</b>${escapeHTML(message.reply.text||"پیام پیوست‌شده")}</div>`:""}
+${message.type==="image"?`<img src="${message.url}" style="max-width:100%;border-radius:10px" alt="تصویر">`:""}
+${message.type==="video"?`<video src="${message.url}" controls style="max-width:100%;border-radius:10px"></video>`:""}
+${message.type==="audio"?`<audio src="${message.url}" controls></audio>`:""}
+${message.type==="file"?`<a href="${message.url}" download="${escapeHTML(message.name||"file")}">📎 ${escapeHTML(message.name||"فایل")}</a>`:""}
+${message.text?`<div class="message-text">${escapeHTML(message.text)}</div>`:""}
+<div class="message-meta"><span>${escapeHTML(message.time||"")}</span>${message.mine?"<span>✓✓</span>":""}</div>
+<div class="message-actions">
+<button onclick="replyMessage(${message.id})" title="پاسخ">↩</button>
+<button onclick="copyMessage(${message.id})" title="کپی">▢</button>
+${message.mine?`<button onclick="editMessage(${message.id})" title="ویرایش">✎</button><button onclick="deleteMessage(${message.id})" title="حذف">🗑</button>`:""}
+</div>
+</div>`;
 }
 function addMessage(message){
 const chat=chats.find(c=>c.id===currentChat);
 if(!chat)return;
-chat.messages.push({id:++nextID,time:getTime(),...message});
-saveChats();
-drawMessages();
-drawList();
+chat.messages.push({id:++nextID,time:new Date().toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}),...message});
+saveChats();drawMessages();drawList();
+}
+function sendMessage(){
+const input=$("#messageInput");
+if(!input)return;
+const text=input.value.trim();
+if(!text)return;
+const message={mine:true,text,sender:currentUser.name};
+if(replyingTo){
+const chat=chats.find(c=>c.id===currentChat);
+const original=chat?.messages.find(m=>m.id===replyingTo);
+if(original)message.reply={id:original.id,sender:original.sender||currentUser.name,text:original.text||original.name||"پیام"};
+}
+replyingTo=null;
+addMessage(message);
+}
+function replyMessage(id){
+const chat=chats.find(c=>c.id===currentChat);
+const message=chat?.messages.find(m=>m.id===id);
+if(!message)return;
+replyingTo=id;
+const preview=$("#replyPreview");
+preview.innerHTML=`<span>پاسخ به: ${escapeHTML(message.sender||"پیام شما")}<br>${escapeHTML(message.text||message.name||"پیوست")}</span><button onclick="cancelReply()">✕</button>`;
+preview.classList.remove("hidden");
+$("#messageInput").focus();
+}
+function cancelReply(){
+replyingTo=null;
+$("#replyPreview")?.classList.add("hidden");
+}
+function jumpToMessage(id){
+const el=$("#message-"+id);
+if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("message-highlight");setTimeout(()=>el.classList.remove("message-highlight"),1500);}
+}
+function copyMessage(id){
+const chat=chats.find(c=>c.id===currentChat);
+const m=chat?.messages.find(m=>m.id===id);
+if(!m)return;
+navigator.clipboard?.writeText(m.text||m.name||"").then(()=>toast("کپی شد.")).catch(()=>toast("کپی انجام نشد."));
 }
 function editMessage(id){
 const chat=chats.find(c=>c.id===currentChat);
-const message=chat?.messages.find(m=>m.id===id);
-if(!message||!message.mine)return;
-if(message.type){
-toast("ویرایش متن فایل از این نسخه پشتیبانی نمی‌شود.");
-return;
-}
+const m=chat?.messages.find(m=>m.id===id);
+if(!m||!m.mine)return;
 editingMessage=id;
-$("#messageInput").value=message.text||"";
+$("#messageInput").value=m.text||"";
 $("#editingBar").classList.remove("hidden");
-updateComposer();
 $("#messageInput").focus();
 }
 function cancelEdit(){
 editingMessage=null;
-if($("#editingBar"))$("#editingBar").classList.add("hidden");
-if($("#messageInput")){
 $("#messageInput").value="";
-updateComposer();
-}
+$("#editingBar").classList.add("hidden");
 }
 function deleteMessage(id){
-if(!confirm("آیا می‌خواهید این پیام حذف شود؟"))return;
 const chat=chats.find(c=>c.id===currentChat);
 if(!chat)return;
+if(!confirm("پیام حذف شود؟"))return;
 chat.messages=chat.messages.filter(m=>m.id!==id);
-saveChats();
-drawMessages();
-drawList();
-toast("پیام حذف شد.");
+saveChats();drawMessages();drawList();
 }
-function updateComposer(){
-const input=$("#messageInput");
-if(!input)return;
-const hasText=input.value.trim().length>0;
-$("#sendButton").classList.toggle("hidden",!hasText);
-$("#micButton").classList.toggle("hidden",hasText);
-}
-
-/* ارسال رسانه و فایل */
 function toggleAttachMenu(){$("#attachMenu").classList.toggle("hidden");}
-function selectFile(id){
-$("#attachMenu").classList.add("hidden");
-$("#"+id).click();
+function toggleEmojiPanel(){$("#emojiPanel").classList.toggle("hidden");}
+function insertEmoji(emoji){
+const input=$("#messageInput");
+input.value+=emoji;input.focus();
 }
-$("#imageInput").addEventListener("change",e=>handleFile(e,"image"));
-$("#videoInput").addEventListener("change",e=>handleFile(e,"video"));
-$("#fileInput").addEventListener("change",e=>handleFile(e,"file"));
-
-function handleFile(event,type){
-const file=event.target.files[0];
-if(!file||!currentChat)return;
-if(file.size>10*1024*1024){
-toast("حداکثر حجم فایل ۱۰ مگابایت است.");
-event.target.value="";
-return;
-}
-if(type==="image"&&!file.type.startsWith("image/")){
-toast("لطفاً فقط عکس انتخاب کن.");event.target.value="";return;
-}
-if(type==="video"&&!file.type.startsWith("video/")){
-toast("لطفاً فقط ویدیو انتخاب کن.");event.target.value="";return;
-}
-
-pendingFile=file;
+function chooseAttachment(type){
 pendingFileType=type;
-if(pendingFileURL)URL.revokeObjectURL(pendingFileURL);
-pendingFileURL=URL.createObjectURL(file);
-
-$("#mediaCaptionTitle").textContent=type==="image"?"متن همراه عکس":type==="video"?"متن همراه ویدیو":"توضیحات فایل";
-$("#videoCaptionInput").value="";
-$("#mediaCaptionSubmit").textContent="ارسال";
-$("#videoCaptionModal").classList.remove("hidden");
+const input=$("#attachmentInput");
+input.accept=type==="image"?"image/*":type==="video"?"video/*":"*/*";
+input.click();
+$("#attachMenu").classList.add("hidden");
+}
+async function handleAttachment(event){
+const file=event.target.files[0];
+if(!file)return;
+const url=URL.createObjectURL(file);
+let type=pendingFileType;
+let text="";
+if(type==="image"||type==="video"){
+const caption=prompt("توضیح یا کپشن (اختیاری):","");
+if(caption===null)return;
+text=caption.trim();
+}
+addMessage({mine:true,type,url,name:file.name,text,sender:currentUser.name});
 event.target.value="";
 }
-function cancelVideoCaption(){
-$("#videoCaptionModal").classList.add("hidden");
-if(pendingFileURL)URL.revokeObjectURL(pendingFileURL);
-pendingFile=null;
-pendingFileURL=null;
-pendingFileType=null;
-}
-function confirmVideoCaption(){
-if(!pendingFile||!pendingFileURL||!pendingFileType)return;
-const file=pendingFile;
-const url=pendingFileURL;
-const type=pendingFileType;
-const caption=$("#videoCaptionInput").value.trim();
-
-pendingFile=null;
-pendingFileURL=null;
-pendingFileType=null;
-$("#videoCaptionModal").classList.add("hidden");
-
-const replyData=replyingTo?{
-replyTo:replyingTo.id,
-replyText:replyingTo.text,
-replySender:replyingTo.sender
-}:{};
-cancelReply();
-
-addMessage({
-mine:true,
-type,
-url,
-name:file.name,
-text:caption,
-sender:currentUser.name,
-...replyData
-});
-}
-
-/* ضبط صدا */
-async function toggleRecording(){
-const button=$("#micButton");
-if(recording){recording.stop();return;}
-if(!navigator.mediaDevices?.getUserMedia){
-toast("مرورگر از ضبط صدا پشتیبانی نمی‌کند.");
-return;
-}
+async function recordAudio(){
+if(!navigator.mediaDevices?.getUserMedia){toast("ضبط صدا در این مرورگر پشتیبانی نمی‌شود.");return;}
 try{
 const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+const recorder=new MediaRecorder(stream);
 const chunks=[];
-recording=new MediaRecorder(stream);
-recording.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-recording.onstop=()=>{
-stream.getTracks().forEach(t=>t.stop());
-recording=null;
-button.textContent="🎙";
+recorder.ondataavailable=e=>chunks.push(e.data);
+recorder.onstop=()=>{
 const blob=new Blob(chunks,{type:"audio/webm"});
 const url=URL.createObjectURL(blob);
 addMessage({mine:true,type:"audio",url,name:"voice.webm",sender:currentUser.name});
+stream.getTracks().forEach(t=>t.stop());
 };
-recording.start();
-button.textContent="⏹";
-toast("برای پایان ضبط دوباره بزنید.");
-}catch(e){toast("دسترسی به میکروفون ممکن نیست.");}
+recorder.start();
+toast("ضبط صدا شروع شد؛ برای پایان دوباره دکمه ضبط را بزن.");
+recording=recorder;
+setTimeout(()=>{if(recording?.state==="recording"){recording.stop();recording=null;}},30000);
+}catch(e){toast("دسترسی به میکروفون ممکن نشد.");}
 }
 
 /* تماس آزمایشی */
-async function startCall(video){
+async function startCall(type){
 const chat=chats.find(c=>c.id===currentChat);
 if(!chat)return;
+$("#callName").textContent=displayName(chat.name);
+$("#callAvatar").textContent=chat.group?"👥":"👤";
+$("#callStatus").textContent=type==="video"?"تماس تصویری آزمایشی":"تماس صوتی آزمایشی";
 $("#call").classList.remove("hidden");
-$("#callAvatar").textContent=chat.name[0]||"؟";
-$("#callName").textContent=chat.name;
-$("#callStatus").textContent="تماس آزمایشی";
-
-if(video){
 try{
-callStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
-$("#callVideo").srcObject=callStream;
-$("#callVideo").classList.remove("hidden");
-}catch(e){toast("دسترسی به دوربین ممکن نیست.");}
+callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:type==="video"});
+$("#localVideo").srcObject=callStream;
+$("#localVideo").style.display=type==="video"?"block":"none";
+}catch(e){
+toast("دسترسی به دوربین یا میکروفون ممکن نشد.");
 }
-
-let seconds=0;
-clearInterval(callInterval);
-callInterval=setInterval(()=>{
-seconds++;
-$("#callStatus").textContent=
-String(Math.floor(seconds/60)).padStart(2,"0")+":"+
-String(seconds%60).padStart(2,"0");
-},1000);
 }
 function toggleMute(){
-if(!callStream){
-toast("برای تماس صوتی واقعی، اتصال به سرور تماس لازم است.");
-return;
-}
 muted=!muted;
-callStream.getAudioTracks().forEach(track=>track.enabled=!muted);
-toast(muted?"میکروفون قطع شد.":"میکروفون وصل شد.");
+callStream?.getAudioTracks().forEach(t=>t.enabled=!muted);
+toast(muted?"میکروفون خاموش شد.":"میکروفون روشن شد.");
+}
+function toggleVideo(){
+const tracks=callStream?.getVideoTracks()||[];
+if(!tracks.length)return;
+tracks.forEach(t=>t.enabled=!t.enabled);
+toast(tracks[0].enabled?"دوربین روشن شد.":"دوربین خاموش شد.");
 }
 function endCall(){
-clearInterval(callInterval);
-if(callStream)callStream.getTracks().forEach(t=>t.stop());
+callStream?.getTracks().forEach(t=>t.stop());
 callStream=null;
 $("#call").classList.add("hidden");
-$("#callVideo").srcObject=null;
-$("#callVideo").classList.add("hidden");
+$("#localVideo").srcObject=null;
+$("#remoteVideo").srcObject=null;
 }
 
-/* پروژه و جدول */
+/* ساخت پروژه و صفحه‌گسترده */
 function openProject(index){
 const project=projects[index];
 if(!project)return;
-$("#app").classList.add("chat-open");
-$("#main").innerHTML=`
-<div class="chat-header">
-<button class="icon-btn back-btn" onclick="changeTab(2)">→</button>
-<div class="avatar small">📁</div>
-<div class="chat-info">
-<b>${escapeHTML(project.name)}</b>
-<small>بخش ${escapeHTML(project.department)}</small>
+currentTab=2;
+$("#list").innerHTML=`
+<div class="project-heading">
+<h2>${escapeHTML(project.name)}</h2>
+<button class="tool-btn" onclick="drawList()">بازگشت</button>
 </div>
-</div>
-<div class="project-view">
-<div class="project-heading"><h2>${escapeHTML(project.name)}</h2></div>
+<p class="subtitle">${escapeHTML(project.department)}</p>
 <div class="project-grid">
 ${project.files.map((file,i)=>`
 <div class="project-card" onclick="openSheet(${index},${i})">
 <div class="project-icon">📊</div>
 <b>${escapeHTML(file)}</b>
-<p>فایل صفحه‌گسترده</p>
-<div class="project-footer">${project.editable?"✎ قابلیت ویرایش":"◉ فقط مشاهده"}</div>
+<p>صفحه‌گسترده</p>
 </div>`).join("")}
 </div>
-<div id="sheetContainer"></div>
-</div>`;
+<div id="sheetContainer"></div>`;
 }
 function openSheet(projectIndex,fileIndex){
 const project=projects[projectIndex];
 if(!project)return;
-const rows=[
-["محصول","تعداد","قیمت","وضعیت"],
-["ورق فولاد","۱۲۰","۴۵٬۰۰۰","تأیید"],
-["پیچ و مهره","۵۰۰۰","۱٬۲۰۰","در انتظار"],
-["رنگ صنعتی","۸۰","۲۱۰٬۰۰۰","تأیید"]
+const key="madar-sheet-"+projectIndex+"-"+fileIndex;
+let rows;
+try{rows=JSON.parse(storageGet(key,"null"));}catch(e){rows=null;}
+if(!Array.isArray(rows)){
+rows=[
+["عنوان","وضعیت","مسئول"],
+["نمونه کار","در حال انجام","تیم"],
+["بررسی نهایی","شروع نشده","مدیر"]
 ];
+}
 $("#sheetContainer").innerHTML=`
 <div class="sheet-card">
 <b>${escapeHTML(project.files[fileIndex])}</b>
@@ -1540,7 +1336,12 @@ saveChats();
 
 /* راه‌اندازی */
 readStoredData();
-drawList();
+if(storageGet("madar-profile-name","").trim().length>=2){
+enterWorkspace();
+}else{
+$("#login").classList.remove("hidden");
+$("#app").classList.add("hidden");
+}
 </script>
 </body>
 </html>
