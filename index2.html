@@ -85,8 +85,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .message .sender{font-size:11px;color:var(--primary);margin-bottom:7px;font-weight:bold}
 .message-text{white-space:pre-wrap;line-height:1.9;margin-top:8px}
 .message-meta{display:flex;gap:7px;justify-content:flex-end;color:var(--muted);font-size:10px;margin-top:7px}
-
-/* عملیات پیام داخل خود پیام قرار گرفته تا از کادر بیرون نزند */
 .message-actions{display:flex;position:static;opacity:1;flex-wrap:wrap;align-items:center;gap:4px;margin-top:9px;padding-top:7px;border-top:1px solid var(--border);max-width:100%}
 .message-actions button{padding:6px 9px;background:var(--panel);border:1px solid var(--border);border-radius:8px;font-size:12px}
 .message-actions button:hover{background:var(--primary-light);color:var(--primary)}
@@ -97,6 +95,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .media-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
 .media-tools button{padding:7px 10px;border-radius:9px;background:var(--panel2);font-size:11px}
 .media-tools button:hover{background:var(--primary-light);color:var(--primary)}
+
+/* واکنش‌های پیام */
+.reaction-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:9px}
+.reaction-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:20px;border:1px solid var(--border);background:var(--panel);font-size:12px;cursor:pointer}
+.reaction-btn.active{background:var(--primary-light);border-color:var(--primary);color:var(--primary)}
+.reaction-add{width:29px;height:27px;border-radius:20px;background:var(--panel2);border:1px solid var(--border);font-size:15px}
+.reaction-picker{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;padding:7px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.reaction-picker button{background:var(--panel2);border-radius:8px;padding:6px 8px;font-size:17px}
+.reaction-picker button:hover{background:var(--primary-light)}
 
 .composer{background:var(--panel);border-top:1px solid var(--border);padding:14px 16px;position:relative;overflow:visible}
 .editing-bar{color:var(--primary);font-size:11px;padding:5px 10px 10px;display:flex;justify-content:space-between}
@@ -195,7 +202,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .select-mode-bar button{background:var(--primary);color:white;border-radius:8px;padding:7px 10px;font-size:11px}
 .select-check{width:18px;height:18px;accent-color:var(--primary)}
 
-/* نمایش تمام‌صفحه عکس و بزرگ‌نمایی */
 .image-viewer{position:fixed;inset:0;background:#080a10f5;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:65px 15px 25px;overflow:hidden}
 .image-viewer img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;transition:transform .15s;cursor:zoom-in}
 .image-viewer-tools{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -418,6 +424,56 @@ function readImageAsDataURL(file) {
     });
 }
 
+/* فشرده‌سازی عکس برای ذخیره مطمئن‌تر */
+function compressProfileImage(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            const image = new Image();
+
+            image.onload = () => {
+                const maxSize = 512;
+                let width = image.width;
+                let height = image.height;
+
+                if (width > height && width > maxSize) {
+                    height = Math.round(height * maxSize / width);
+                    width = maxSize;
+                } else if (height > maxSize) {
+                    width = Math.round(width * maxSize / height);
+                    height = maxSize;
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+
+                const context = canvas.getContext("2d");
+
+                if (!context) {
+                    reject(new Error("Canvas unavailable"));
+                    return;
+                }
+
+                context.drawImage(image, 0, 0, width, height);
+
+                try {
+                    resolve(canvas.toDataURL("image/jpeg", 0.82));
+                } catch (error) {
+                    reject(error);
+                }
+            };
+
+            image.onerror = () => reject(new Error("Image loading failed"));
+            image.src = reader.result;
+        };
+
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+    });
+}
+
 /* وضعیت برنامه */
 let currentChat = null;
 let currentTab = 1;
@@ -454,6 +510,8 @@ let contactPhotos = {};
 let projects = [];
 let chats = [];
 
+const REACTION_EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🔥"];
+
 /* خواندن اطلاعات ذخیره‌شده */
 function readStoredData() {
     try {
@@ -487,6 +545,12 @@ function readStoredData() {
     chats.forEach(chat => {
         if (!Array.isArray(chat.messages)) chat.messages = [];
         if (!Array.isArray(chat.members)) chat.members = [];
+
+        chat.messages.forEach(message => {
+            if (!Array.isArray(message.reactions)) {
+                message.reactions = [];
+            }
+        });
     });
 
     nextID = Math.max(
@@ -606,6 +670,7 @@ function saveToDB(key, value) {
         tx.objectStore("profile").put(value, key);
         tx.oncomplete = resolve;
         tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error || new Error("Database transaction aborted"));
     });
 }
 
@@ -638,15 +703,22 @@ function deleteFromDB(key) {
     });
 }
 
+/* بارگذاری عکس: ابتدا LocalStorage و سپس IndexedDB */
 async function loadProfile() {
-    try {
-        await openProfileDB();
-        currentUser.name = storageGet("madar-profile-name", "");
-        currentUser.photo = await readFromDB("photo") || "";
-    } catch (e) {
-        console.warn("Profile loading:", e);
+    currentUser.name = storageGet("madar-profile-name", "");
+
+    let savedPhoto = storageGet("madar-profile-photo", "");
+
+    if (!savedPhoto) {
+        try {
+            await openProfileDB();
+            savedPhoto = await readFromDB("photo") || "";
+        } catch (e) {
+            console.warn("Profile database loading:", e);
+        }
     }
 
+    currentUser.photo = savedPhoto || "";
     updateProfileDisplay();
 }
 
@@ -655,7 +727,7 @@ function updateProfileDisplay() {
         ? `<img src="${currentUser.photo}" alt="پروفایل">`
         : escapeHTML(currentUser.name[0] || "م");
 
-    $("#sidebarName").textContent = currentUser.name;
+    $("#sidebarName").textContent = currentUser.name || "کاربر";
     $("#sidebarAvatar").innerHTML = content;
     $("#profilePreview").innerHTML = content;
 }
@@ -716,39 +788,90 @@ async function removeProfilePhoto() {
     currentUser.photo = "";
 
     try {
-        await deleteFromDB("photo");
+        localStorage.removeItem("madar-profile-photo");
     } catch (e) {}
 
+    try {
+        await openProfileDB();
+        await deleteFromDB("photo");
+    } catch (e) {
+        console.warn("Profile photo deletion:", e);
+    }
+
     updateProfileDisplay();
+    drawList();
+
+    if (currentChat) drawMessages();
+
     toast("عکس پروفایل حذف شد.");
 }
 
-/* سقف عکس پروفایل: ۲۰ مگابایت */
+/* انتخاب و ذخیره عکس پروفایل */
 $("#profilePhotoInput").addEventListener("change", async event => {
-    const file = event.target.files[0];
+    const input = event.target;
+    const file = input.files[0];
+
     if (!file) return;
 
-    if (
-        !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
-        file.size > 20 * 1024 * 1024
-    ) {
-        toast("عکس باید JPG، PNG یا WEBP و حداکثر ۲۰ مگابایت باشد.");
-        event.target.value = "";
-        return;
-    }
-
     try {
-        const data = await readImageAsDataURL(file);
-        await openProfileDB();
-        await saveToDB("photo", data);
-        currentUser.photo = data;
+        if (
+            !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+            file.size > 20 * 1024 * 1024
+        ) {
+            toast("عکس باید JPG، PNG یا WEBP و حداکثر ۲۰ مگابایت باشد.");
+            return;
+        }
+
+        toast("در حال آماده‌سازی عکس...");
+
+        const compressedPhoto = await compressProfileImage(file);
+
+        let saved = false;
+
+        /* تلاش اول: LocalStorage */
+        try {
+            localStorage.setItem("madar-profile-photo", compressedPhoto);
+            saved = true;
+        } catch (storageError) {
+            console.warn("LocalStorage photo save failed:", storageError);
+        }
+
+        /* اگر LocalStorage جا نداشت: IndexedDB */
+        if (!saved) {
+            try {
+                await openProfileDB();
+                await saveToDB("photo", compressedPhoto);
+                saved = true;
+            } catch (dbError) {
+                console.warn("IndexedDB photo save failed:", dbError);
+            }
+        } else {
+            /* نسخه قبلی در دیتابیس را هم به‌روز می‌کنیم */
+            try {
+                await openProfileDB();
+                await saveToDB("photo", compressedPhoto);
+            } catch (e) {
+                console.warn("Database backup failed:", e);
+            }
+        }
+
+        if (!saved) {
+            throw new Error("Photo could not be saved");
+        }
+
+        currentUser.photo = compressedPhoto;
         updateProfileDisplay();
+        drawList();
+
+        if (currentChat) drawMessages();
+
         toast("عکس پروفایل ذخیره شد.");
     } catch (error) {
-        toast("ذخیره عکس ممکن نشد.");
+        console.error(error);
+        toast("ذخیره عکس ممکن نشد. فضای مرورگر را بررسی کن.");
+    } finally {
+        input.value = "";
     }
-
-    event.target.value = "";
 });
 
 /* ورود و پوسته */
@@ -784,6 +907,7 @@ function enterWorkspace() {
         };
 
         persistTools();
+        updateProfileDisplay();
         drawList();
     });
 }
@@ -1330,6 +1454,15 @@ function openInfo() {
 
     const members = chat.members || [];
 
+    /* تعیین مدیر از اطلاعات واقعی سازنده */
+    const managerName =
+        chat.owner ||
+        chat.createdBy ||
+        (chat.ownerId === currentUser.id ? currentUser.name : "") ||
+        "مشخص نشده";
+
+    const managerTitle = chat.channel ? "مدیر کانال" : "مدیر گروه";
+
     $("#info").innerHTML = `
         ${chatAvatarHTML(chat)}
 
@@ -1337,6 +1470,28 @@ function openInfo() {
         <div class="subtitle">
             ${chat.channel ? "کانال" : chat.group ? "گروه" : "گفتگوی خصوصی"}
         </div>
+
+        ${(chat.group || chat.channel) ? `
+            <div class="info-section">
+                <h4>${managerTitle}</h4>
+                <div class="member-card" style="cursor:default">
+                    ${memberAvatar(managerName)}
+                    <div class="member-meta">
+                        <b>${escapeHTML(displayName(managerName))}</b>
+                        <small>سازنده گفتگو</small>
+                    </div>
+                </div>
+            </div>
+        ` : ""}
+
+        ${chat.description ? `
+            <div class="info-section">
+                <h4>توضیحات</h4>
+                <p style="font-size:12px;line-height:1.9;color:var(--muted)">
+                    ${escapeHTML(chat.description)}
+                </p>
+            </div>
+        ` : ""}
 
         <div class="info-section">
             <h4>اطلاعات</h4>
@@ -1531,6 +1686,53 @@ function backToList() {
     $("#app").classList.remove("chat-open");
 }
 
+/* واکنش به پیام */
+function toggleReactionPicker(id) {
+    const panel = document.getElementById("reaction-picker-" + id);
+    if (panel) panel.classList.toggle("hidden");
+}
+
+function toggleMessageReaction(id, emoji) {
+    if (!REACTION_EMOJIS.includes(emoji)) return;
+
+    const chat = chats.find(item => item.id === currentChat);
+    const message = chat?.messages.find(item => item.id === id);
+    if (!message) return;
+
+    const user = currentUser.id || currentUser.name;
+    if (!user) return;
+
+    if (!Array.isArray(message.reactions)) {
+        message.reactions = [];
+    }
+
+    let reaction = message.reactions.find(item => item.emoji === emoji);
+
+    if (!reaction) {
+        reaction = { emoji, users: [] };
+        message.reactions.push(reaction);
+    }
+
+    if (!Array.isArray(reaction.users)) {
+        reaction.users = [];
+    }
+
+    const index = reaction.users.indexOf(user);
+
+    if (index >= 0) {
+        reaction.users.splice(index, 1);
+    } else {
+        reaction.users.push(user);
+    }
+
+    message.reactions = message.reactions.filter(item =>
+        Array.isArray(item.users) && item.users.length > 0
+    );
+
+    saveChats();
+    drawMessages();
+}
+
 /* نمایش پیام */
 function messageHTML(message, chat) {
     let mediaHTML = "";
@@ -1572,6 +1774,48 @@ function messageHTML(message, chat) {
         `;
     }
 
+    const reactions = Array.isArray(message.reactions)
+        ? message.reactions.filter(reaction =>
+            REACTION_EMOJIS.includes(reaction.emoji) &&
+            Array.isArray(reaction.users) &&
+            reaction.users.length > 0
+        )
+        : [];
+
+    const currentIdentity = currentUser.id || currentUser.name;
+
+    const reactionsHTML = `
+        ${reactions.length ? `
+            <div class="reaction-row">
+                ${reactions.map(reaction => `
+                    <button
+                        class="reaction-btn ${reaction.users.includes(currentIdentity) ? "active" : ""}"
+                        onclick="toggleMessageReaction(${message.id},'${reaction.emoji}')"
+                        title="واکنش">
+                        <span>${reaction.emoji}</span>
+                        <span>${reaction.users.length}</span>
+                    </button>
+                `).join("")}
+                <button class="reaction-add"
+                    onclick="toggleReactionPicker(${message.id})"
+                    title="افزودن واکنش">☺＋</button>
+            </div>
+        ` : `
+            <div class="reaction-row">
+                <button class="reaction-add"
+                    onclick="toggleReactionPicker(${message.id})"
+                    title="افزودن واکنش">☺＋</button>
+            </div>
+        `}
+
+        <div id="reaction-picker-${message.id}" class="reaction-picker hidden">
+            ${REACTION_EMOJIS.map(emoji => `
+                <button onclick="toggleMessageReaction(${message.id},'${emoji}')"
+                    title="واکنش ${emoji}">${emoji}</button>
+            `).join("")}
+        </div>
+    `;
+
     return `
         <div class="message ${message.mine ? "mine" : ""}" id="message-${message.id}">
             ${message.sender && !message.mine
@@ -1596,6 +1840,8 @@ function messageHTML(message, chat) {
                 ${message.edited ? "<span>ویرایش‌شده</span>" : ""}
                 ${message.mine ? "<span>✓✓</span>" : ""}
             </div>
+
+            ${reactionsHTML}
 
             <div class="message-actions">
                 <button onclick="replyMessage(${message.id})" title="پاسخ">↩ پاسخ</button>
