@@ -15,7 +15,7 @@
 }
 body.dark{
 --bg:#10131c;--panel:#191e2a;--panel2:#202634;--text:#eef0f8;
---muted:#969fb3;--border:#2a3141;--primary:#9188ff;
+--muted:#96b3ae;--border:#2a3141;--primary:#9188ff;
 --primary2:#7167ec;--primary-light:#302d50;--green:#40d4a2;
 --red:#ff647b;--chat-bg:#141925;--bubble-me:#34314f;
 --bubble-other:#202633;--shadow:0 12px 35px #0003;
@@ -54,14 +54,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .avatar.small{width:40px;height:40px;border-radius:14px}
 .user-info b{display:block;font-size:13px}
 .user-info small{display:block;color:var(--green);margin-top:6px;font-size:11px}
-.icon-btn{width:39px;height:39px;border-radius:12px;background:transparent;display:grid;place-items:center;transition:.2s}
+.icon-btn{width:39px;height:39px;border-radius:12px;background:transparent;display:grid;place-items:center;transition:.2s;flex-shrink:0}
 .icon-btn:hover{background:var(--primary-light);color:var(--primary)}
 .tabs{display:flex;margin:0 14px;padding:4px;background:var(--panel2);border-radius:12px;gap:4px}
 .tabs button{flex:1;padding:11px 5px;color:var(--muted);background:transparent;border-radius:9px;font-size:12px}
 .tabs button.active{color:var(--primary);background:var(--panel);font-weight:bold}
 .search-wrap{padding:15px 14px 12px}
 .search,.message-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);color:var(--text);outline:none}
-.list{overflow-y:auto;flex:1;padding:3px 8px 10px}
+.list{overflow-y:auto;flex:1;padding:3px 8px 10px;min-width:0}
 .list-item{display:flex;align-items:center;gap:11px;padding:12px 10px;border-radius:13px;cursor:pointer;margin-bottom:3px}
 .list-item:hover{background:var(--panel2)}
 .list-item.active,.list-item.selected{background:var(--primary-light)}
@@ -77,29 +77,47 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .chat-info b{font-size:13px}
 .chat-info small{display:block;color:var(--green);margin-top:6px;font-size:11px}
 .header-actions{display:flex;gap:4px}
-.messages{flex:1;overflow-y:auto;padding:25px;display:flex;flex-direction:column;gap:12px;background:var(--chat-bg)}
+.messages{flex:1;overflow-y:auto;padding:25px;display:flex;flex-direction:column;gap:12px;background:var(--chat-bg);min-width:0}
 .day-divider{align-self:center;background:var(--panel);border:1px solid var(--border);color:var(--muted);border-radius:20px;padding:7px 15px;font-size:10px;margin:7px 0 15px}
-.message{max-width:min(75%,520px);padding:12px 15px;border-radius:17px 17px 17px 5px;background:var(--bubble-other);align-self:flex-start;box-shadow:var(--shadow);position:relative;overflow-wrap:anywhere;border:1px solid var(--border)}
+.message{max-width:min(75%,520px);min-width:0;padding:12px 15px;border-radius:17px 17px 17px 5px;background:var(--bubble-other);align-self:flex-start;box-shadow:var(--shadow);position:relative;overflow-wrap:anywhere;border:1px solid var(--border)}
 .message.mine{background:var(--bubble-me);align-self:flex-end;border-radius:17px 17px 5px 17px}
 .message-highlight{outline:3px solid var(--primary)!important;box-shadow:0 0 0 5px #8278ff33!important}
 .message .sender{font-size:11px;color:var(--primary);margin-bottom:7px;font-weight:bold}
 .message-text{white-space:pre-wrap;line-height:1.9;margin-top:8px}
 .message-meta{display:flex;gap:7px;justify-content:flex-end;color:var(--muted);font-size:10px;margin-top:7px}
-.message-actions{display:flex;opacity:0;position:absolute;top:-18px;inset-inline-start:7px;background:var(--panel);border:1px solid var(--border);border-radius:30px;padding:3px 6px;z-index:4;gap:3px;transition:opacity .15s;box-shadow:var(--shadow)}
-.message:hover .message-actions,.message:focus-within .message-actions{opacity:1}
-.message-actions button{padding:3px 6px;background:transparent;border-radius:8px;font-size:14px}
+
+/* عملیات پیام داخل خود پیام قرار گرفته تا از کادر بیرون نزند */
+.message-actions{display:flex;position:static;opacity:1;flex-wrap:wrap;align-items:center;gap:4px;margin-top:9px;padding-top:7px;border-top:1px solid var(--border);max-width:100%}
+.message-actions button{padding:6px 9px;background:var(--panel);border:1px solid var(--border);border-radius:8px;font-size:12px}
 .message-actions button:hover{background:var(--primary-light);color:var(--primary)}
-.composer{background:var(--panel);border-top:1px solid var(--border);padding:14px 16px}
+.message-media{display:block;max-width:100%;height:auto;border-radius:10px;margin-top:8px}
+.message-image{cursor:zoom-in;max-height:360px;object-fit:contain}
+.message video{max-width:100%;max-height:350px;border-radius:10px;margin-top:8px}
+.message audio{max-width:100%;margin-top:8px}
+.media-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.media-tools button{padding:7px 10px;border-radius:9px;background:var(--panel2);font-size:11px}
+.media-tools button:hover{background:var(--primary-light);color:var(--primary)}
+
+.composer{background:var(--panel);border-top:1px solid var(--border);padding:14px 16px;position:relative;overflow:visible}
 .editing-bar{color:var(--primary);font-size:11px;padding:5px 10px 10px;display:flex;justify-content:space-between}
-.composer-row{display:flex;align-items:center;gap:8px;position:relative}
+.composer-row{display:flex;align-items:center;gap:8px;position:relative;min-width:0}
 .message-input{flex:1;min-width:0;border-radius:25px;padding:13px 17px}
 .send-btn{background:linear-gradient(135deg,var(--primary2),var(--primary));color:#fff}
-.attach-menu,.emoji-panel{position:absolute;bottom:58px;background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:8px;box-shadow:var(--shadow);z-index:8}
+.voice-btn{background:var(--primary-light);color:var(--primary)}
+.voice-btn.recording{background:var(--red);color:white;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.attach-menu,.emoji-panel{position:absolute;bottom:calc(100% + 10px);background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:8px;box-shadow:var(--shadow);z-index:20}
 .attach-menu{inset-inline-start:0;min-width:180px}
 .attach-menu button{display:block;width:100%;text-align:start;padding:11px;border-radius:10px;background:transparent;font-size:12px}
 .attach-menu button:hover{background:var(--panel2);color:var(--primary)}
-.emoji-panel{inset-inline-end:45px;width:250px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.emoji-panel button{background:var(--panel2);border-radius:8px;padding:7px;font-size:19px}
+.emoji-panel{inset-inline-end:0;width:min(270px,calc(100vw - 35px));max-width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.emoji-panel button{background:var(--panel2);border-radius:8px;padding:7px;font-size:19px;min-width:0}
+.emoji-panel button:hover{background:var(--primary-light)}
+.voice-preview{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:10px;background:var(--panel2);border:1px solid var(--border);border-radius:13px;min-width:0}
+.voice-preview audio{flex:1;min-width:0;max-width:100%}
+.voice-preview button{padding:8px 11px;border-radius:9px;background:var(--panel);font-size:12px}
+.voice-preview .voice-send{background:var(--primary);color:white}
+.voice-recording-label{font-size:11px;color:var(--red);margin:0 8px 8px}
 
 .info-panel{align-items:center;padding:27px 18px;overflow-y:auto}
 .info-panel .avatar{width:78px;height:78px;border-radius:25px;font-size:25px}
@@ -128,8 +146,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .note-card h4{margin:0 0 10px}
 .note-card p{white-space:pre-wrap;line-height:1.8;font-size:12px}
 .note-card small{color:var(--muted)}
-.media-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.media-tools button{padding:7px 10px;border-radius:9px;background:var(--panel2);font-size:11px}
 .project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .project-card{cursor:pointer}
 .project-card:hover{border-color:var(--primary)}
@@ -167,6 +183,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .reply-quote b{display:block;color:var(--primary);margin-bottom:4px}
 .video-caption-card{max-width:400px}
 .video-caption-card textarea{min-height:100px;resize:vertical}
+
 #call{position:fixed;inset:0;background:#0c0f18f7;color:white;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px}
 .call-avatar{width:110px;height:110px;border-radius:32px;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,#9188ff,#5545df);overflow:hidden}
 #call video{width:min(80%,400px);max-height:40%;border-radius:18px;background:black}
@@ -177,6 +194,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .select-mode-bar{padding:9px 12px;background:var(--primary-light);color:var(--primary);font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .select-mode-bar button{background:var(--primary);color:white;border-radius:8px;padding:7px 10px;font-size:11px}
 .select-check{width:18px;height:18px;accent-color:var(--primary)}
+
+/* نمایش تمام‌صفحه عکس و بزرگ‌نمایی */
+.image-viewer{position:fixed;inset:0;background:#080a10f5;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:65px 15px 25px;overflow:hidden}
+.image-viewer img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;transition:transform .15s;cursor:zoom-in}
+.image-viewer-tools{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.image-viewer-tools button{background:#ffffff20;color:white;border:1px solid #ffffff40;border-radius:10px;padding:10px 14px;font-size:16px}
+.image-viewer-tools .zoom-group{display:flex;gap:7px}
 
 @media(max-width:1100px){
 #app{grid-template-columns:280px minmax(0,1fr)}
@@ -190,7 +214,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 #app.chat-open .sidebar{display:none}
 #app.chat-open .chat-area{display:flex}
 .messages{padding:15px}
-.message{max-width:88%}
+.message{max-width:92%}
 .project-view,.tool-view{padding:15px}
 .login-card{padding:27px}
 .chat-header{padding:11px 12px}
@@ -198,6 +222,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .message-input{padding:12px}
 .back-btn{display:grid!important}
 .message-actions{opacity:1}
+.emoji-panel{inset-inline-end:0;max-width:calc(100vw - 30px)}
+.voice-preview{flex-wrap:wrap}
+.voice-preview audio{width:100%;flex-basis:100%}
 }
 @media(min-width:701px){.back-btn{display:none!important}}
 </style>
@@ -305,8 +332,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <button onclick="openCreateDialog('channel')">📢 کانال جدید</button>
 </div>
 
-<input type="file" id="memberPhotoInput" accept="image/png,image/jpeg,image/webp" class="hidden">
-
 <div id="call" class="hidden">
 <div class="call-avatar" id="callAvatar">👤</div>
 <h3 id="callName">تماس</h3>
@@ -320,1027 +345,1950 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 </div>
 </div>
 
+<div id="imageViewer" class="image-viewer hidden" onclick="closeImageViewer()">
+<div class="image-viewer-tools" onclick="event.stopPropagation()">
+<button onclick="closeImageViewer()">✕ بستن</button>
+<div class="zoom-group">
+<button onclick="changeImageZoom(-0.25)">−</button>
+<button onclick="resetImageZoom()">⟲</button>
+<button onclick="changeImageZoom(0.25)">＋</button>
+</div>
+</div>
+<img id="viewerImage" alt="نمایش تصویر" onclick="event.stopPropagation()">
+</div>
+
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
 
+/* ابزارهای عمومی */
 const $ = selector => document.querySelector(selector);
-const storageGet=(key,fallback=null)=>{
-try{
-const value=localStorage.getItem(key);
-return value===null?fallback:value;
-}catch(e){return fallback;}
+
+const storageGet = (key, fallback = null) => {
+    try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : value;
+    } catch (e) {
+        return fallback;
+    }
 };
-const storageSet=(key,value)=>{
-try{localStorage.setItem(key,value);}
-catch(e){console.warn("Storage error:",e);}
+
+const storageSet = (key, value) => {
+    try {
+        localStorage.setItem(key, value);
+    } catch (e) {
+        console.warn("Storage error:", e);
+        toast("فضای ذخیره‌سازی مرورگر کافی نیست.");
+    }
 };
 
-const COLORS=["#7568e8","#249d83","#dc8a52","#d45d83","#488bd4","#8a68bd"];
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[char]));
-}
-function toast(message){
-const el=$("#toast");
-el.textContent=message;
-el.classList.remove("hidden");
-clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>el.classList.add("hidden"),2600);
-}
-function readImageAsDataURL(file){
-return new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=()=>reject(reader.error);
-reader.readAsDataURL(file);
-});
-}
-
-let currentChat=null;
-let currentTab=1;
-let editingMessage=null;
-let replyingTo=null;
-let recording=null;
-let callInterval=null;
-let callStream=null;
-let muted=false;
-let nextID=1000;
-let selectMode=false;
-let selectedChats=new Set();
-let creatingType="group";
-let pendingFile=null;
-let pendingFileURL=null;
-let pendingFileType=null;
-let profileDB=null;
-
-let currentUser={
-id:storageGet("madar-user-id")||("u_"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
-name:storageGet("madar-profile-name",""),
-photo:""
-};
-storageSet("madar-user-id",currentUser.id);
-
-let tasks=[];
-let notes=[];
-let aliases={};
-let memberStatus={};
-let contactPhotos={};
-let projects=[
-{name:"پروژه توسعه محصول",department:"تحقیق و توسعه",editable:true,files:["گزارش تولید.xlsx","برنامه زمان‌بندی.xlsx"]},
-{name:"پروژه بازاریابی",department:"بازرگانی",editable:false,files:["گزارش فروش.xlsx"]}
+const COLORS = [
+    "#7568e8", "#249d83", "#dc8a52",
+    "#d45d83", "#488bd4", "#8a68bd"
 ];
 
-function readStoredData(){
-try{tasks=JSON.parse(storageGet("madar-tasks","[]"))||[];}catch(e){tasks=[];}
-try{notes=JSON.parse(storageGet("madar-notes","[]"))||[];}catch(e){notes=[];}
-try{aliases=JSON.parse(storageGet("madar-aliases","{}"))||{};}catch(e){aliases={};}
-try{memberStatus=JSON.parse(storageGet("madar-member-status","{}"))||{};}catch(e){memberStatus={};}
-try{contactPhotos=JSON.parse(storageGet("madar-contact-photos","{}"))||{};}catch(e){contactPhotos={};}
-try{
-const saved=JSON.parse(storageGet("madar-projects","null"));
-if(Array.isArray(saved))projects=saved;
-}catch(e){}
-}
-function persistTools(){
-storageSet("madar-tasks",JSON.stringify(tasks));
-storageSet("madar-notes",JSON.stringify(notes));
-storageSet("madar-aliases",JSON.stringify(aliases));
-storageSet("madar-member-status",JSON.stringify(memberStatus));
-storageSet("madar-contact-photos",JSON.stringify(contactPhotos));
-storageSet("madar-projects",JSON.stringify(projects));
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[char]));
 }
 
-function displayName(name){return aliases[name]||name;}
-function memberIsOnline(name){
-return name===currentUser.name||!!memberStatus[name]?.online;
-}
-function lastSeenText(name){
-return memberIsOnline(name)?"آنلاین":memberStatus[name]?.lastSeen||"آخرین بازدید ثبت نشده";
+function toast(message) {
+    const el = $("#toast");
+    el.textContent = message;
+    el.classList.remove("hidden");
+
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+    }, 2600);
 }
 
-let chats=[
-{id:1,name:"تیم طراحی",group:true,channel:false,color:0,unread:2,members:["علی رضایی","سارا محمدی","مهدی کریمی"],owner:"مدیر شرکت",ownerId:null,messages:[
-{id:1,mine:false,sender:"علی رضایی",text:"سلام دوستان، طرح اولیه آماده شد.",time:"۰۹:۳۰"},
-{id:2,mine:true,text:"عالیه، لطفاً فایل نهایی رو هم بفرست.",time:"۰۹:۳۲"},
-{id:3,mine:false,sender:"سارا محمدی",text:"من هم بخش رنگ‌بندی رو بررسی می‌کنم.",time:"۰۹:۳۵"}]},
-{id:2,name:"اطلاعیه‌های شرکت",group:false,channel:true,color:1,unread:0,members:["مدیر شرکت"],owner:"مدیر شرکت",ownerId:null,messages:[
-{id:4,mine:false,sender:"مدیر شرکت",text:"به کانال اطلاعیه‌های شرکت خوش آمدید.",time:"دیروز"}]},
-{id:3,name:"علی رضایی",group:false,channel:false,color:2,unread:0,members:[],messages:[
-{id:5,mine:false,sender:"علی رضایی",text:"سلام، جلسه فردا ساعت ۱۰ برگزار می‌شه.",time:"دیروز"},
-{id:6,mine:true,text:"ممنون، حتماً.",time:"دیروز"}]},
-{id:4,name:"سارا محمدی",group:false,channel:false,color:3,unread:0,members:[],messages:[
-{id:7,mine:false,sender:"سارا محمدی",text:"فایل گزارش رو ارسال کردم.",time:"۱۱:۲۰"}]}
-];
-
-try{
-const saved=JSON.parse(storageGet("madar-chats","null"));
-if(Array.isArray(saved)&&saved.length)chats=saved;
-}catch(e){}
-chats.forEach(c=>{
-if(!Array.isArray(c.messages))c.messages=[];
-if(!Array.isArray(c.members))c.members=[];
-});
-nextID=Math.max(1000,...chats.flatMap(c=>[
-Number(c.id)||0,
-...c.messages.map(m=>Number(m.id)||0)
-]))+1;
-
-function saveChats(){storageSet("madar-chats",JSON.stringify(chats));}
-
-function chatAvatarHTML(chat,small=false){
-const cls=small?"avatar small":"avatar";
-const content=chat.photo
-?`<img src="${chat.photo}" alt="عکس پروفایل">`
-:chat.channel?"📢":chat.group?"👥":escapeHTML((chat.name||"?")[0]);
-return `<div class="${cls}" style="background:${COLORS[chat.color]||COLORS[0]}">${content}</div>`;
+function readImageAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+    });
 }
-function memberAvatar(name){
-const photo=name===currentUser.name?currentUser.photo:(contactPhotos[name]||"");
-const content=photo?`<img src="${photo}" alt="پروفایل">`:escapeHTML(displayName(name)[0]||"؟");
-return `<div class="avatar small" style="position:relative">${content}${memberIsOnline(name)?'<i class="online-dot"></i>':""}</div>`;
+
+/* وضعیت برنامه */
+let currentChat = null;
+let currentTab = 1;
+let editingMessage = null;
+let replyingTo = null;
+let recording = null;
+let recordingStream = null;
+let pendingAudioUrl = null;
+let pendingAudioBlob = null;
+let callStream = null;
+let muted = false;
+let nextID = 1000;
+let selectMode = false;
+let selectedChats = new Set();
+let creatingType = "group";
+let pendingFileType = null;
+let profileDB = null;
+let imageZoom = 1;
+
+let currentUser = {
+    id: storageGet("madar-user-id") ||
+        ("u_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)),
+    name: storageGet("madar-profile-name", ""),
+    photo: ""
+};
+
+storageSet("madar-user-id", currentUser.id);
+
+let tasks = [];
+let notes = [];
+let aliases = {};
+let memberStatus = {};
+let contactPhotos = {};
+let projects = [];
+let chats = [];
+
+/* خواندن اطلاعات ذخیره‌شده */
+function readStoredData() {
+    try {
+        tasks = JSON.parse(storageGet("madar-tasks", "[]")) || [];
+    } catch (e) { tasks = []; }
+
+    try {
+        notes = JSON.parse(storageGet("madar-notes", "[]")) || [];
+    } catch (e) { notes = []; }
+
+    try {
+        aliases = JSON.parse(storageGet("madar-aliases", "{}")) || {};
+    } catch (e) { aliases = {}; }
+
+    try {
+        memberStatus = JSON.parse(storageGet("madar-member-status", "{}")) || {};
+    } catch (e) { memberStatus = {}; }
+
+    try {
+        contactPhotos = JSON.parse(storageGet("madar-contact-photos", "{}")) || {};
+    } catch (e) { contactPhotos = {}; }
+
+    try {
+        projects = JSON.parse(storageGet("madar-projects", "[]")) || [];
+    } catch (e) { projects = []; }
+
+    try {
+        chats = JSON.parse(storageGet("madar-chats", "[]")) || [];
+    } catch (e) { chats = []; }
+
+    chats.forEach(chat => {
+        if (!Array.isArray(chat.messages)) chat.messages = [];
+        if (!Array.isArray(chat.members)) chat.members = [];
+    });
+
+    nextID = Math.max(
+        1000,
+        ...chats.flatMap(chat => [
+            Number(chat.id) || 0,
+            ...chat.messages.map(message => Number(message.id) || 0)
+        ])
+    ) + 1;
 }
-function getMembers(){
-const names=new Set();
-chats.forEach(c=>{
-if(!c.group&&!c.channel&&c.name!==currentUser.name)names.add(c.name);
-(c.members||[]).forEach(n=>{if(n!==currentUser.name)names.add(n);});
-});
-return [...names].sort((a,b)=>displayName(a).localeCompare(displayName(b),"fa"));
+
+function persistTools() {
+    storageSet("madar-tasks", JSON.stringify(tasks));
+    storageSet("madar-notes", JSON.stringify(notes));
+    storageSet("madar-aliases", JSON.stringify(aliases));
+    storageSet("madar-member-status", JSON.stringify(memberStatus));
+    storageSet("madar-contact-photos", JSON.stringify(contactPhotos));
+    storageSet("madar-projects", JSON.stringify(projects));
+}
+
+function saveChats() {
+    storageSet("madar-chats", JSON.stringify(chats));
+}
+
+/* نام مخاطب همیشه نام واقعی حساب است */
+function displayName(name) {
+    return name || "کاربر";
+}
+
+function memberIsOnline(name) {
+    return name === currentUser.name || !!memberStatus[name]?.online;
+}
+
+function lastSeenText(name) {
+    return memberIsOnline(name)
+        ? "آنلاین"
+        : memberStatus[name]?.lastSeen || "آخرین بازدید ثبت نشده";
+}
+
+/* آواتارها و اعضا */
+function chatAvatarHTML(chat, small = false) {
+    const cls = small ? "avatar small" : "avatar";
+
+    const content = chat.photo
+        ? `<img src="${chat.photo}" alt="عکس پروفایل">`
+        : chat.channel
+            ? "📢"
+            : chat.group
+                ? "👥"
+                : escapeHTML((chat.name || "?")[0]);
+
+    return `<div class="${cls}" style="background:${COLORS[chat.color] || COLORS[0]}">${content}</div>`;
+}
+
+function memberAvatar(name) {
+    const photo = name === currentUser.name ? currentUser.photo : "";
+
+    const content = photo
+        ? `<img src="${photo}" alt="پروفایل">`
+        : escapeHTML(displayName(name)[0] || "؟");
+
+    return `<div class="avatar small" style="position:relative">${content}${memberIsOnline(name) ? '<i class="online-dot"></i>' : ""}</div>`;
+}
+
+function getMembers() {
+    const names = new Set();
+
+    chats.forEach(chat => {
+        if (!chat.group && !chat.channel && chat.name !== currentUser.name) {
+            names.add(chat.name);
+        }
+
+        (chat.members || []).forEach(name => {
+            if (name !== currentUser.name) names.add(name);
+        });
+    });
+
+    return [...names].sort((a, b) =>
+        displayName(a).localeCompare(displayName(b), "fa")
+    );
 }
 
 /* پایگاه داده عکس پروفایل */
-function openProfileDB(){
-return new Promise((resolve,reject)=>{
-if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return;}
-const request=indexedDB.open("MadarZeroDB",1);
-request.onupgradeneeded=()=>{
-const db=request.result;
-if(!db.objectStoreNames.contains("profile"))db.createObjectStore("profile");
-};
-request.onsuccess=()=>{profileDB=request.result;resolve(profileDB);};
-request.onerror=()=>reject(request.error);
-});
-}
-function saveToDB(key,value){
-return new Promise((resolve,reject)=>{
-if(!profileDB){reject(new Error("Database is not open"));return;}
-const tx=profileDB.transaction("profile","readwrite");
-tx.objectStore("profile").put(value,key);
-tx.oncomplete=resolve;
-tx.onerror=()=>reject(tx.error);
-});
-}
-function readFromDB(key){
-return new Promise((resolve,reject)=>{
-if(!profileDB){reject(new Error("Database is not open"));return;}
-const tx=profileDB.transaction("profile","readonly");
-const req=tx.objectStore("profile").get(key);
-req.onsuccess=()=>resolve(req.result);
-req.onerror=()=>reject(req.error);
-});
-}
-function deleteFromDB(key){
-return new Promise((resolve,reject)=>{
-if(!profileDB){resolve();return;}
-const tx=profileDB.transaction("profile","readwrite");
-tx.objectStore("profile").delete(key);
-tx.oncomplete=resolve;
-tx.onerror=()=>reject(tx.error);
-});
+function openProfileDB() {
+    return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+            reject(new Error("IndexedDB unavailable"));
+            return;
+        }
+
+        const request = indexedDB.open("MadarZeroDB", 1);
+
+        request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains("profile")) {
+                db.createObjectStore("profile");
+            }
+        };
+
+        request.onsuccess = () => {
+            profileDB = request.result;
+            resolve(profileDB);
+        };
+
+        request.onerror = () => reject(request.error);
+    });
 }
 
-async function loadProfile(){
-try{
-await openProfileDB();
-currentUser.name=storageGet("madar-profile-name","");
-currentUser.photo=await readFromDB("photo")||"";
-}catch(e){
-console.warn("Profile loading:",e);
-}
-updateProfileDisplay();
-}
-function updateProfileDisplay(){
-const content=currentUser.photo
-?`<img src="${currentUser.photo}" alt="پروفایل">`
-:escapeHTML(currentUser.name[0]||"م");
-$("#sidebarName").textContent=currentUser.name;
-$("#sidebarAvatar").innerHTML=content;
-$("#profilePreview").innerHTML=content;
-}
-function openProfile(){
-$("#profileNameInput").value=currentUser.name;
-updateProfileDisplay();
-$("#profileModal").classList.remove("hidden");
-}
-function closeProfile(){$("#profileModal").classList.add("hidden");}
+function saveToDB(key, value) {
+    return new Promise((resolve, reject) => {
+        if (!profileDB) {
+            reject(new Error("Database is not open"));
+            return;
+        }
 
-async function saveProfile(){
-const name=$("#profileNameInput").value.trim();
-if(name.length<2){toast("نام باید حداقل دو حرف داشته باشد.");return;}
-const oldName=currentUser.name;
-currentUser.name=name;
-storageSet("madar-profile-name",name);
-if(memberStatus[oldName]){
-memberStatus[name]=memberStatus[oldName];
-delete memberStatus[oldName];
+        const tx = profileDB.transaction("profile", "readwrite");
+        tx.objectStore("profile").put(value, key);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+    });
 }
-memberStatus[name]={online:true,lastSeen:""};
-chats.forEach(chat=>{
-if(chat.owner===oldName)chat.owner=name;
-if(chat.ownerId===currentUser.id)chat.ownerId=currentUser.id;
-chat.members=(chat.members||[]).map(n=>n===oldName?name:n);
-chat.messages.forEach(m=>{
-if(m.sender===oldName)m.sender=name;
-});
-});
-persistTools();
-saveChats();
-updateProfileDisplay();
-closeProfile();
-drawList();
-if(currentChat)drawMessages();
-toast("پروفایل ذخیره شد.");
+
+function readFromDB(key) {
+    return new Promise((resolve, reject) => {
+        if (!profileDB) {
+            reject(new Error("Database is not open"));
+            return;
+        }
+
+        const tx = profileDB.transaction("profile", "readonly");
+        const request = tx.objectStore("profile").get(key);
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
 }
-async function removeProfilePhoto(){
-currentUser.photo="";
-try{await deleteFromDB("photo");}catch(e){}
-updateProfileDisplay();
-toast("عکس پروفایل حذف شد.");
+
+function deleteFromDB(key) {
+    return new Promise((resolve, reject) => {
+        if (!profileDB) {
+            resolve();
+            return;
+        }
+
+        const tx = profileDB.transaction("profile", "readwrite");
+        tx.objectStore("profile").delete(key);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+    });
 }
-$("#profilePhotoInput").addEventListener("change",async e=>{
-const file=e.target.files[0];
-if(!file)return;
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024){
-toast("عکس باید JPG، PNG یا WEBP و حداکثر ۳ مگابایت باشد.");
-e.target.value="";
-return;
+
+async function loadProfile() {
+    try {
+        await openProfileDB();
+        currentUser.name = storageGet("madar-profile-name", "");
+        currentUser.photo = await readFromDB("photo") || "";
+    } catch (e) {
+        console.warn("Profile loading:", e);
+    }
+
+    updateProfileDisplay();
 }
-try{
-const data=await readImageAsDataURL(file);
-await openProfileDB();
-await saveToDB("photo",data);
-currentUser.photo=data;
-updateProfileDisplay();
-toast("عکس پروفایل ذخیره شد.");
-}catch(error){
-toast("ذخیره عکس ممکن نشد.");
+
+function updateProfileDisplay() {
+    const content = currentUser.photo
+        ? `<img src="${currentUser.photo}" alt="پروفایل">`
+        : escapeHTML(currentUser.name[0] || "م");
+
+    $("#sidebarName").textContent = currentUser.name;
+    $("#sidebarAvatar").innerHTML = content;
+    $("#profilePreview").innerHTML = content;
 }
-e.target.value="";
+
+function openProfile() {
+    $("#profileNameInput").value = currentUser.name;
+    updateProfileDisplay();
+    $("#profileModal").classList.remove("hidden");
+}
+
+function closeProfile() {
+    $("#profileModal").classList.add("hidden");
+}
+
+async function saveProfile() {
+    const name = $("#profileNameInput").value.trim();
+
+    if (name.length < 2) {
+        toast("نام باید حداقل دو حرف داشته باشد.");
+        return;
+    }
+
+    const oldName = currentUser.name;
+    currentUser.name = name;
+    storageSet("madar-profile-name", name);
+
+    if (memberStatus[oldName]) {
+        memberStatus[name] = memberStatus[oldName];
+        delete memberStatus[oldName];
+    }
+
+    memberStatus[name] = { online: true, lastSeen: "" };
+
+    chats.forEach(chat => {
+        if (chat.owner === oldName) chat.owner = name;
+
+        chat.members = (chat.members || []).map(member =>
+            member === oldName ? name : member
+        );
+
+        chat.messages.forEach(message => {
+            if (message.sender === oldName) message.sender = name;
+        });
+    });
+
+    persistTools();
+    saveChats();
+    updateProfileDisplay();
+    closeProfile();
+    drawList();
+
+    if (currentChat) drawMessages();
+
+    toast("پروفایل ذخیره شد.");
+}
+
+async function removeProfilePhoto() {
+    currentUser.photo = "";
+
+    try {
+        await deleteFromDB("photo");
+    } catch (e) {}
+
+    updateProfileDisplay();
+    toast("عکس پروفایل حذف شد.");
+}
+
+/* سقف عکس پروفایل: ۲۰ مگابایت */
+$("#profilePhotoInput").addEventListener("change", async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (
+        !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+        file.size > 20 * 1024 * 1024
+    ) {
+        toast("عکس باید JPG، PNG یا WEBP و حداکثر ۲۰ مگابایت باشد.");
+        event.target.value = "";
+        return;
+    }
+
+    try {
+        const data = await readImageAsDataURL(file);
+        await openProfileDB();
+        await saveToDB("photo", data);
+        currentUser.photo = data;
+        updateProfileDisplay();
+        toast("عکس پروفایل ذخیره شد.");
+    } catch (error) {
+        toast("ذخیره عکس ممکن نشد.");
+    }
+
+    event.target.value = "";
 });
 
 /* ورود و پوسته */
-function login(event){
-event.preventDefault();
-const name=$("#firstName").value.trim();
-if(name.length<2){toast("نام باید حداقل دو حرف داشته باشد.");return;}
-currentUser.name=name;
-storageSet("madar-profile-name",name);
-enterWorkspace();
+function login(event) {
+    event.preventDefault();
+
+    const name = $("#firstName").value.trim();
+
+    if (name.length < 2) {
+        toast("نام باید حداقل دو حرف داشته باشد.");
+        return;
+    }
+
+    currentUser.name = name;
+    storageSet("madar-profile-name", name);
+    enterWorkspace();
 }
-function enterWorkspace(){
-$("#login").classList.add("hidden");
-$("#app").classList.remove("hidden");
-loadProfile().then(()=>{
-if(!currentUser.name){
-$("#app").classList.add("hidden");
-$("#login").classList.remove("hidden");
-return;
+
+function enterWorkspace() {
+    $("#login").classList.add("hidden");
+    $("#app").classList.remove("hidden");
+
+    loadProfile().then(() => {
+        if (!currentUser.name) {
+            $("#app").classList.add("hidden");
+            $("#login").classList.remove("hidden");
+            return;
+        }
+
+        memberStatus[currentUser.name] = {
+            online: true,
+            lastSeen: ""
+        };
+
+        persistTools();
+        drawList();
+    });
 }
-memberStatus[currentUser.name]={online:true,lastSeen:""};
-persistTools();
-drawList();
-});
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    storageSet(
+        "madar-dark",
+        document.body.classList.contains("dark") ? "1" : "0"
+    );
 }
-function toggleTheme(){
-document.body.classList.toggle("dark");
-storageSet("madar-dark",document.body.classList.contains("dark")?"1":"0");
+
+if (storageGet("madar-dark") === "1") {
+    document.body.classList.add("dark");
 }
-if(storageGet("madar-dark")==="1")document.body.classList.add("dark");
 
 /* تغییر بخش‌ها */
-function changeTab(tab){
-currentTab=tab;
-[1,2,3,4,5].forEach(n=>{
-const names={1:"Chats",2:"Projects",3:"Members",4:"Tasks",5:"Notes"};
-$("#tab"+names[n]).classList.toggle("active",n===tab);
-});
-$("#app").classList.remove("info-open");
-if(tab!==1)$("#app").classList.remove("chat-open");
-drawList();
+function changeTab(tab) {
+    currentTab = tab;
+
+    [1, 2, 3, 4, 5].forEach(number => {
+        const names = {
+            1: "Chats",
+            2: "Projects",
+            3: "Members",
+            4: "Tasks",
+            5: "Notes"
+        };
+
+        $("#tab" + names[number]).classList.toggle("active", number === tab);
+    });
+
+    $("#app").classList.remove("info-open");
+
+    if (tab !== 1) {
+        $("#app").classList.remove("chat-open");
+    }
+
+    drawList();
 }
 
-/* فهرست */
-function drawList(){
-const list=$("#list");
-const q=$("#search").value.trim().toLowerCase();
+/* متن پیش‌نمایش آخرین پیام */
+function lastMessagePreview(chat) {
+    const message = chat.messages.at(-1);
 
-if(currentTab===3){drawMembers();return;}
-if(currentTab===4){drawTasks();return;}
-if(currentTab===5){drawNotes();return;}
+    if (!message) return "شروع گفتگو";
+    if (message.type === "image") return "🖼 عکس";
+    if (message.type === "video") return "🎬 ویدیو";
+    if (message.type === "audio") return "🎙 پیام صوتی";
+    if (message.type === "file") return "📎 " + (message.name || "فایل");
 
-if(currentTab===2){
-list.innerHTML=`
-<div class="tool-head">
-<h2>پروژه‌های من</h2>
-<button class="tool-btn" onclick="addProject()">＋ پروژه جدید</button>
-</div>
-<div class="project-grid">
-${projects.map((p,i)=>`
-<div class="project-card" onclick="openProject(${i})">
-<div class="project-icon">📁</div>
-<b>${escapeHTML(p.name)}</b>
-<p>${escapeHTML(p.department)}</p>
-<div class="project-footer">${p.files.length} فایل · ${p.editable?"قابل ویرایش":"فقط مشاهده"}</div>
-</div>`).join("")}
-</div>`;
-return;
+    return message.text || "پیام";
 }
 
-const filtered=chats.filter(c=>
-displayName(c.name).toLowerCase().includes(q)
-);
+/* فهرست گفتگوها و پروژه‌ها */
+function drawList() {
+    const list = $("#list");
+    const query = $("#search").value.trim().toLowerCase();
 
-list.innerHTML=`
-${selectMode?`
-<div class="select-mode-bar">
-<span>${selectedChats.size} گفتگو انتخاب شده</span>
-<div>
-<button onclick="showSelectedProfiles()">نمایش انتخاب‌ها</button>
-<button onclick="toggleSelectMode()">پایان</button>
-</div>
-</div>`:""}
-${filtered.map(c=>`
-<div class="list-item ${currentChat===c.id?"active":""} ${selectedChats.has(c.id)?"selected":""}"
-onclick="${selectMode?`toggleSelectedChat(${c.id})`:`openChat(${c.id})`}">
-${selectMode?`<input class="select-check" type="checkbox" ${selectedChats.has(c.id)?"checked":""} onclick="event.stopPropagation();toggleSelectedChat(${c.id})">`:""}
-${chatAvatarHTML(c,true)}
-<div class="details">
-<div class="details-top">
-<b>${escapeHTML(displayName(c.name))}</b>
-<small>${escapeHTML(c.messages.at(-1)?.time||"")}</small>
-</div>
-<small>${escapeHTML(c.messages.at(-1)?.text||"شروع گفتگو")}</small>
-</div>
-${c.unread?`<span class="unread">${c.unread}</span>`:""}
-</div>`).join("")}
-${filtered.length?"":'<div class="tool-empty">گفتگویی پیدا نشد.</div>'}`;
+    if (currentTab === 3) {
+        drawMembers();
+        return;
+    }
+
+    if (currentTab === 4) {
+        drawTasks();
+        return;
+    }
+
+    if (currentTab === 5) {
+        drawNotes();
+        return;
+    }
+
+    if (currentTab === 2) {
+        const filteredProjects = projects.filter(project =>
+            (project.name || "").toLowerCase().includes(query)
+        );
+
+        list.innerHTML = `
+            <div class="tool-head">
+                <h2>پروژه‌های من</h2>
+                <button class="tool-btn" onclick="addProject()">＋ پروژه جدید</button>
+            </div>
+
+            <div class="project-grid">
+                ${filteredProjects.map(project => {
+                    const index = projects.indexOf(project);
+
+                    return `
+                        <div class="project-card" onclick="openProject(${index})">
+                            <div class="project-icon">📁</div>
+                            <b>${escapeHTML(project.name)}</b>
+                            <p>${escapeHTML(project.department || "عمومی")}</p>
+                            <div class="project-footer">
+                                ${(project.files || []).length} فایل ·
+                                ${project.editable ? "قابل ویرایش" : "فقط مشاهده"}
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
+
+        return;
+    }
+
+    const filtered = chats.filter(chat =>
+        displayName(chat.name).toLowerCase().includes(query)
+    );
+
+    list.innerHTML = `
+        ${selectMode ? `
+            <div class="select-mode-bar">
+                <span>${selectedChats.size} گفتگو انتخاب شده</span>
+                <div>
+                    <button onclick="showSelectedProfiles()">نمایش انتخاب‌ها</button>
+                    <button onclick="toggleSelectMode()">پایان</button>
+                </div>
+            </div>
+        ` : ""}
+
+        ${filtered.map(chat => `
+            <div class="list-item ${currentChat === chat.id ? "active" : ""} ${selectedChats.has(chat.id) ? "selected" : ""}"
+                onclick="${selectMode ? `toggleSelectedChat(${chat.id})` : `openChat(${chat.id})`}">
+
+                ${selectMode ? `
+                    <input class="select-check" type="checkbox"
+                        ${selectedChats.has(chat.id) ? "checked" : ""}
+                        onclick="event.stopPropagation();toggleSelectedChat(${chat.id})">
+                ` : ""}
+
+                ${chatAvatarHTML(chat, true)}
+
+                <div class="details">
+                    <div class="details-top">
+                        <b>${escapeHTML(displayName(chat.name))}</b>
+                        <small>${escapeHTML(chat.messages.at(-1)?.time || "")}</small>
+                    </div>
+
+                    <small>${escapeHTML(lastMessagePreview(chat))}</small>
+                </div>
+
+                ${chat.unread ? `<span class="unread">${chat.unread}</span>` : ""}
+            </div>
+        `).join("")}
+
+        ${filtered.length ? "" : '<div class="tool-empty">گفتگویی پیدا نشد.</div>'}
+    `;
 }
 
 /* انتخاب چند گفتگو */
-function toggleSelectMode(){
-selectMode=!selectMode;
-selectedChats.clear();
-drawList();
+function toggleSelectMode() {
+    selectMode = !selectMode;
+    selectedChats.clear();
+    drawList();
 }
-function toggleSelectedChat(id){
-if(selectedChats.has(id))selectedChats.delete(id);
-else selectedChats.add(id);
-drawList();
+
+function toggleSelectedChat(id) {
+    if (selectedChats.has(id)) {
+        selectedChats.delete(id);
+    } else {
+        selectedChats.add(id);
+    }
+
+    drawList();
 }
-function showSelectedProfiles(){
-const selected=chats.filter(c=>selectedChats.has(c.id));
-if(!selected.length){toast("ابتدا یک گفتگو انتخاب کن.");return;}
-openContactContent(`
-<h3>گفتگوهای انتخاب‌شده</h3>
-<div class="contact-list">
-${selected.map(c=>`
-<div class="contact-row">
-${chatAvatarHTML(c,true)}
-<div class="member-meta"><b>${escapeHTML(c.name)}</b><small>${c.group?"گروه":c.channel?"کانال":"گفتگوی خصوصی"}</small></div>
-<button class="tool-btn" onclick="closeContactProfile();openChat(${c.id})">بازکردن</button>
-</div>`).join("")}
-</div>
-<div class="contact-actions"><button onclick="closeContactProfile()">بستن</button></div>
-`);
+
+function showSelectedProfiles() {
+    const selected = chats.filter(chat => selectedChats.has(chat.id));
+
+    if (!selected.length) {
+        toast("ابتدا یک گفتگو انتخاب کن.");
+        return;
+    }
+
+    openContactContent(`
+        <h3>گفتگوهای انتخاب‌شده</h3>
+
+        ${selected.map(chat => `
+            <div class="member-card">
+                ${chatAvatarHTML(chat, true)}
+                <div class="member-meta">
+                    <b>${escapeHTML(chat.name)}</b>
+                    <small>${chat.group ? "گروه" : chat.channel ? "کانال" : "گفتگوی خصوصی"}</small>
+                </div>
+                <button class="tool-btn" onclick="closeContactProfile();openChat(${chat.id})">
+                    بازکردن
+                </button>
+            </div>
+        `).join("")}
+
+        <div class="contact-actions">
+            <button onclick="closeContactProfile()">بستن</button>
+        </div>
+    `);
 }
 
 /* اعضا و پروفایل مخاطب */
-function drawMembers(){
-const q=$("#search").value.trim().toLowerCase();
-const names=getMembers().filter(n=>displayName(n).toLowerCase().includes(q));
-$("#list").innerHTML=names.map(n=>`
-<div class="member-card" onclick="showContactProfileByName('${escapeHTML(n)}')">
-${memberAvatar(n)}
-<div class="member-meta">
-<b>${escapeHTML(displayName(n))}</b>
-<small>${escapeHTML(lastSeenText(n))}</small>
-</div>
-<button class="icon-btn" title="گفتگوی خصوصی"
-onclick="event.stopPropagation();openMemberChat('${escapeHTML(n)}')">💬</button>
-</div>`).join("")||'<div class="tool-empty">عضوی پیدا نشد.</div>';
+function drawMembers() {
+    const query = $("#search").value.trim().toLowerCase();
+
+    const names = getMembers().filter(name =>
+        displayName(name).toLowerCase().includes(query)
+    );
+
+    $("#list").innerHTML = names.map(name => `
+        <div class="member-card" onclick="showContactProfileByName('${escapeHTML(name)}')">
+            ${memberAvatar(name)}
+
+            <div class="member-meta">
+                <b>${escapeHTML(displayName(name))}</b>
+                <small>${escapeHTML(lastSeenText(name))}</small>
+            </div>
+
+            <button class="icon-btn" title="گفتگوی خصوصی"
+                onclick="event.stopPropagation();openMemberChat('${escapeHTML(name)}')">💬</button>
+        </div>
+    `).join("") || '<div class="tool-empty">عضوی پیدا نشد.</div>';
 }
-function openContactContent(html){
-$("#contactCard").innerHTML=html;
-$("#contactModal").classList.remove("hidden");
+
+function openContactContent(html) {
+    $("#contactCard").innerHTML = html;
+    $("#contactModal").classList.remove("hidden");
 }
-function closeContactProfile(){
-$("#contactModal").classList.add("hidden");
+
+function closeContactProfile() {
+    $("#contactModal").classList.add("hidden");
 }
-function showContactProfileByName(name){
-const online=memberIsOnline(name);
-const photo=contactPhotos[name]||"";
-const avatar=photo
-?`<div class="avatar"><img src="${photo}" alt="پروفایل"></div>`
-:memberAvatar(name);
-openContactContent(`
-${avatar}
-<h3>${escapeHTML(displayName(name))}</h3>
-<div class="subtitle">${online?"● آنلاین":escapeHTML(lastSeenText(name))}</div>
-<div class="contact-actions">
-<button onclick="closeContactProfile()">بستن</button>
-<button onclick="renameContact('${escapeHTML(name)}')">✎ تغییر نام</button>
-<button onclick="chooseMemberPhoto('${escapeHTML(name)}')">📷 عکس</button>
-</div>
-<div class="contact-actions">
-<button class="primary-btn" onclick="openMemberChat('${escapeHTML(name)}');closeContactProfile()">گفتگوی خصوصی</button>
-</div>
-`);
+
+function showContactProfileByName(name) {
+    const online = memberIsOnline(name);
+
+    openContactContent(`
+        ${memberAvatar(name)}
+
+        <h3>${escapeHTML(name)}</h3>
+        <div class="subtitle">${online ? "● آنلاین" : escapeHTML(lastSeenText(name))}</div>
+
+        <div class="contact-actions">
+            <button onclick="closeContactProfile()">بستن</button>
+        </div>
+
+        <div class="contact-actions">
+            <button class="primary-btn"
+                onclick="openMemberChat('${escapeHTML(name)}');closeContactProfile()">
+                گفتگوی خصوصی
+            </button>
+        </div>
+    `);
 }
-function renameContact(name){
-const value=prompt("نام اختصاصی این مخاطب:",displayName(name));
-if(value===null)return;
-const v=value.trim();
-if(v.length<2){toast("نام باید حداقل دو حرف داشته باشد.");return;}
-aliases[name]=v;
-persistTools();
-drawList();
-showContactProfileByName(name);
-toast("نام مخاطب ذخیره شد.");
+
+/* ایجاد گفتگوی خصوصی */
+function ensurePrivateChat(name) {
+    let chat = chats.find(item =>
+        !item.group && !item.channel && item.name === name
+    );
+
+    if (!chat) {
+        chat = {
+            id: ++nextID,
+            name,
+            group: false,
+            channel: false,
+            color: chats.length % COLORS.length,
+            unread: 0,
+            members: [currentUser.name, name],
+            messages: []
+        };
+
+        chats.unshift(chat);
+        saveChats();
+    }
+
+    return chat;
 }
-function chooseMemberPhoto(name){
-const input=$("#memberPhotoInput");
-input.dataset.member=name;
-input.value="";
-input.click();
-}
-$("#memberPhotoInput").addEventListener("change",async e=>{
-const file=e.target.files[0];
-const name=e.target.dataset.member;
-if(!file)return;
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>2*1024*1024){
-toast("عکس باید JPG، PNG یا WEBP و حداکثر ۲ مگابایت باشد.");
-e.target.value="";
-return;
-}
-try{
-contactPhotos[name]=await readImageAsDataURL(file);
-persistTools();
-drawList();
-showContactProfileByName(name);
-toast("عکس مخاطب ذخیره شد.");
-}catch(error){toast("خواندن عکس ممکن نشد.");}
-e.target.value="";
-});
-function ensurePrivateChat(name){
-let chat=chats.find(c=>!c.group&&!c.channel&&c.name===name);
-if(!chat){
-chat={id:++nextID,name,group:false,channel:false,color:chats.length%COLORS.length,unread:0,members:[],messages:[]};
-chats.unshift(chat);
-saveChats();
-}
-return chat;
-}
-function openMemberChat(name){
-const chat=ensurePrivateChat(name);
-changeTab(1);
-openChat(chat.id);
+
+function openMemberChat(name) {
+    const chat = ensurePrivateChat(name);
+    changeTab(1);
+    openChat(chat.id);
 }
 
 /* وظایف */
-function drawTasks(){
-const q=$("#search").value.trim().toLowerCase();
-const filtered=tasks.filter(t=>t.title.toLowerCase().includes(q));
-$("#list").innerHTML=`
-<div class="tool-head">
-<h2>وظایف</h2>
-<button class="tool-btn" onclick="addTask()">＋ وظیفه جدید</button>
-</div>
-${filtered.map(t=>`
-<div class="task-row ${t.done?"done":""}">
-<input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id},this.checked)">
-<span class="task-title">${escapeHTML(t.title)}</span>
-<button class="icon-btn" onclick="deleteTask(${t.id})">🗑</button>
-</div>`).join("")}
-${filtered.length?"":'<div class="tool-empty">هنوز وظیفه‌ای نساخته‌ای.</div>'}`;
+function drawTasks() {
+    const query = $("#search").value.trim().toLowerCase();
+
+    const filtered = tasks.filter(task =>
+        task.title.toLowerCase().includes(query)
+    );
+
+    $("#list").innerHTML = `
+        <div class="tool-head">
+            <h2>وظایف</h2>
+            <button class="tool-btn" onclick="addTask()">＋ وظیفه جدید</button>
+        </div>
+
+        ${filtered.map(task => `
+            <div class="task-row ${task.done ? "done" : ""}">
+                <input type="checkbox" ${task.done ? "checked" : ""}
+                    onchange="toggleTask(${task.id},this.checked)">
+                <span class="task-title">${escapeHTML(task.title)}</span>
+                <button class="icon-btn" onclick="deleteTask(${task.id})">🗑</button>
+            </div>
+        `).join("")}
+
+        ${filtered.length ? "" : '<div class="tool-empty">هنوز وظیفه‌ای نساخته‌ای.</div>'}
+    `;
 }
-function addTask(){
-const title=prompt("عنوان وظیفه را بنویس:");
-if(!title||!title.trim())return;
-tasks.unshift({id:Date.now(),title:title.trim(),done:false});
-persistTools();drawTasks();
+
+function addTask() {
+    const title = prompt("عنوان وظیفه را بنویس:");
+
+    if (!title || !title.trim()) return;
+
+    tasks.unshift({
+        id: Date.now(),
+        title: title.trim(),
+        done: false
+    });
+
+    persistTools();
+    drawTasks();
 }
-function toggleTask(id,done){
-const task=tasks.find(t=>t.id===id);
-if(task){task.done=done;persistTools();drawTasks();}
+
+function toggleTask(id, done) {
+    const task = tasks.find(item => item.id === id);
+
+    if (task) {
+        task.done = done;
+        persistTools();
+        drawTasks();
+    }
 }
-function deleteTask(id){
-tasks=tasks.filter(t=>t.id!==id);
-persistTools();drawTasks();
+
+function deleteTask(id) {
+    tasks = tasks.filter(task => task.id !== id);
+    persistTools();
+    drawTasks();
 }
 
 /* یادداشت‌ها */
-function drawNotes(){
-const q=$("#search").value.trim().toLowerCase();
-const filtered=notes.filter(n=>(n.title+n.body).toLowerCase().includes(q));
-$("#list").innerHTML=`
-<div class="tool-head">
-<h2>یادداشت‌های من</h2>
-<button class="tool-btn" onclick="addNote()">＋ یادداشت جدید</button>
-</div>
-${filtered.map(n=>`
-<div class="note-card">
-<h4>${escapeHTML(n.title)}</h4>
-<p>${escapeHTML(n.body)}</p>
-<small>${escapeHTML(n.date)}</small>
-<div class="media-tools">
-<button onclick="editNote(${n.id})">✎ ویرایش</button>
-<button onclick="deleteNote(${n.id})">🗑 حذف</button>
-</div>
-</div>`).join("")}
-${filtered.length?"":'<div class="tool-empty">یادداشتی ثبت نشده است.</div>'}`;
+function drawNotes() {
+    const query = $("#search").value.trim().toLowerCase();
+
+    const filtered = notes.filter(note =>
+        (note.title + note.body).toLowerCase().includes(query)
+    );
+
+    $("#list").innerHTML = `
+        <div class="tool-head">
+            <h2>یادداشت‌های من</h2>
+            <button class="tool-btn" onclick="addNote()">＋ یادداشت جدید</button>
+        </div>
+
+        ${filtered.map(note => `
+            <div class="note-card">
+                <h4>${escapeHTML(note.title)}</h4>
+                <p>${escapeHTML(note.body)}</p>
+                <small>${escapeHTML(note.date)}</small>
+                <div class="media-tools">
+                    <button onclick="editNote(${note.id})">✎ ویرایش</button>
+                    <button onclick="deleteNote(${note.id})">🗑 حذف</button>
+                </div>
+            </div>
+        `).join("")}
+
+        ${filtered.length ? "" : '<div class="tool-empty">یادداشتی ثبت نشده است.</div>'}
+    `;
 }
-function addNote(){
-const title=prompt("عنوان یادداشت:");
-if(!title||!title.trim())return;
-const body=prompt("متن یادداشت:");
-if(body===null)return;
-notes.unshift({id:Date.now(),title:title.trim(),body:body.trim(),date:new Date().toLocaleString("fa-IR")});
-persistTools();drawNotes();
+
+function addNote() {
+    const title = prompt("عنوان یادداشت:");
+
+    if (!title || !title.trim()) return;
+
+    const body = prompt("متن یادداشت:");
+    if (body === null) return;
+
+    notes.unshift({
+        id: Date.now(),
+        title: title.trim(),
+        body: body.trim(),
+        date: new Date().toLocaleString("fa-IR")
+    });
+
+    persistTools();
+    drawNotes();
 }
-function editNote(id){
-const note=notes.find(n=>n.id===id);
-if(!note)return;
-const title=prompt("عنوان:",note.title);
-if(title===null)return;
-const body=prompt("متن:",note.body);
-if(body===null)return;
-note.title=title.trim()||note.title;
-note.body=body;
-persistTools();drawNotes();
+
+function editNote(id) {
+    const note = notes.find(item => item.id === id);
+    if (!note) return;
+
+    const title = prompt("عنوان:", note.title);
+    if (title === null) return;
+
+    const body = prompt("متن:", note.body);
+    if (body === null) return;
+
+    note.title = title.trim() || note.title;
+    note.body = body;
+
+    persistTools();
+    drawNotes();
 }
-function deleteNote(id){
-notes=notes.filter(n=>n.id!==id);
-persistTools();drawNotes();
+
+function deleteNote(id) {
+    notes = notes.filter(note => note.id !== id);
+    persistTools();
+    drawNotes();
 }
 
 /* پروژه‌ها */
-function addProject(){
-const name=prompt("نام پروژه:");
-if(!name||name.trim().length<2)return;
-const department=prompt("واحد یا بخش پروژه:","عمومی")||"عمومی";
-projects.unshift({name:name.trim(),department:department.trim(),editable:true,files:["فایل جدید.xlsx"]});
-persistTools();drawList();toast("پروژه ساخته شد.");
+function addProject() {
+    const name = prompt("نام پروژه:");
+
+    if (!name || name.trim().length < 2) return;
+
+    const department = prompt("واحد یا بخش پروژه:", "عمومی") || "عمومی";
+
+    projects.unshift({
+        name: name.trim(),
+        department: department.trim(),
+        editable: true,
+        files: []
+    });
+
+    persistTools();
+    drawList();
+    toast("پروژه ساخته شد.");
 }
+
 /* ساخت گروه و کانال */
-function openCreateMenu(event){
-const menu=$("#createMenu");
-menu.classList.toggle("hidden");
-const rect=event.currentTarget.getBoundingClientRect();
-menu.style.top=(rect.bottom+7)+"px";
-menu.style.right=Math.max(10,window.innerWidth-rect.right)+"px";
-}
-function openCreateDialog(type){
-creatingType=type;
-$("#createMenu").classList.add("hidden");
-$("#createTitle").textContent=type==="group"?"ساخت گروه جدید":"ساخت کانال جدید";
-$("#memberChoices").classList.toggle("hidden",type==="channel");
-$("#memberChoiceList").innerHTML=getMembers().map(n=>`
-<label class="member-pick">
-<input type="checkbox" value="${escapeHTML(n)}">
-${escapeHTML(displayName(n))}
-</label>`).join("")||"عضوی برای انتخاب وجود ندارد.";
-$("#newChatName").value="";
-$("#newChatDescription").value="";
-$("#newChatPhoto").value="";
-$("#createModal").classList.remove("hidden");
-}
-function closeCreateDialog(){$("#createModal").classList.add("hidden");}
+function openCreateMenu(event) {
+    const menu = $("#createMenu");
+    menu.classList.toggle("hidden");
 
-async function createConversation(){
-const name=$("#newChatName").value.trim();
-if(name.length<2){toast("نام باید حداقل دو حرف داشته باشد.");return;}
+    const rect = event.currentTarget.getBoundingClientRect();
 
-const members=[currentUser.name];
-if(creatingType==="group"){
-$("#memberChoiceList").querySelectorAll("input:checked").forEach(input=>{
-if(!members.includes(input.value))members.push(input.value);
-});
+    menu.style.top = (rect.bottom + 7) + "px";
+    menu.style.right = Math.max(10, window.innerWidth - rect.right) + "px";
 }
 
-let photo="";
-const file=$("#newChatPhoto").files[0];
-if(file){
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>2*1024*1024){
-toast("عکس باید JPG، PNG یا WEBP و حداکثر ۲ مگابایت باشد.");
-return;
-}
-try{photo=await readImageAsDataURL(file);}
-catch(e){toast("خواندن عکس ناموفق بود.");return;}
+function openCreateDialog(type) {
+    creatingType = type;
+
+    $("#createMenu").classList.add("hidden");
+    $("#createTitle").textContent =
+        type === "group" ? "ساخت گروه جدید" : "ساخت کانال جدید";
+
+    $("#memberChoices").classList.toggle("hidden", type === "channel");
+
+    $("#memberChoiceList").innerHTML = getMembers().map(name => `
+        <label class="member-pick">
+            <input type="checkbox" value="${escapeHTML(name)}">
+            ${escapeHTML(displayName(name))}
+        </label>
+    `).join("") || "عضوی برای انتخاب وجود ندارد.";
+
+    $("#newChatName").value = "";
+    $("#newChatDescription").value = "";
+    $("#newChatPhoto").value = "";
+    $("#createModal").classList.remove("hidden");
 }
 
-const chat={
-id:++nextID,
-name,
-description:$("#newChatDescription").value.trim(),
-group:creatingType==="group",
-channel:creatingType==="channel",
-members,
-owner:currentUser.name,
-ownerId:currentUser.id,
-photo,
-color:chats.length%COLORS.length,
-unread:0,
-messages:[]
-};
+function closeCreateDialog() {
+    $("#createModal").classList.add("hidden");
+}
 
-chats.unshift(chat);
-saveChats();
-closeCreateDialog();
-changeTab(1);
-openChat(chat.id);
-toast("گفتگو ساخته شد.");
+async function createConversation() {
+    const name = $("#newChatName").value.trim();
+
+    if (name.length < 2) {
+        toast("نام باید حداقل دو حرف داشته باشد.");
+        return;
+    }
+
+    const members = [currentUser.name];
+
+    if (creatingType === "group") {
+        $("#memberChoiceList").querySelectorAll("input:checked").forEach(input => {
+            if (!members.includes(input.value)) {
+                members.push(input.value);
+            }
+        });
+    }
+
+    let photo = "";
+    const file = $("#newChatPhoto").files[0];
+
+    if (file) {
+        if (
+            !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+            file.size > 2 * 1024 * 1024
+        ) {
+            toast("عکس گروه باید JPG، PNG یا WEBP و حداکثر ۲ مگابایت باشد.");
+            return;
+        }
+
+        try {
+            photo = await readImageAsDataURL(file);
+        } catch (e) {
+            toast("خواندن عکس ناموفق بود.");
+            return;
+        }
+    }
+
+    const chat = {
+        id: ++nextID,
+        name,
+        description: $("#newChatDescription").value.trim(),
+        group: creatingType === "group",
+        channel: creatingType === "channel",
+        members,
+        owner: currentUser.name,
+        ownerId: currentUser.id,
+        photo,
+        color: chats.length % COLORS.length,
+        unread: 0,
+        messages: []
+    };
+
+    chats.unshift(chat);
+    saveChats();
+    closeCreateDialog();
+    changeTab(1);
+    openChat(chat.id);
+    toast("گفتگو ساخته شد.");
 }
 
 /* مدیریت گفتگو */
-function isChatCreator(chat){
-return !!chat&&(chat.ownerId===currentUser.id||chat.owner===currentUser.name);
+function isChatCreator(chat) {
+    return !!chat &&
+        (chat.ownerId === currentUser.id || chat.owner === currentUser.name);
 }
-function openInfo(){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat)return;
-$("#app").classList.toggle("info-open");
-const members=chat.members||[];
 
-$("#info").innerHTML=`
-${chatAvatarHTML(chat)}
-<h3>${escapeHTML(displayName(chat.name))}</h3>
-<div class="subtitle">${chat.channel?"کانال":chat.group?"گروه":"گفتگوی خصوصی"}</div>
+function openInfo() {
+    const chat = chats.find(item => item.id === currentChat);
+    if (!chat) return;
 
-<div class="info-section">
-<h4>اطلاعات</h4>
-<div class="info-stat"><span>تعداد پیام‌ها</span><span>${chat.messages.length}</span></div>
-<div class="info-stat"><span>اعضا</span><span>${members.length}</span></div>
-</div>
+    $("#app").classList.toggle("info-open");
 
-<div class="info-section">
-<h4>اعضای گفتگو</h4>
-${members.map(n=>`
-<div class="member-card" onclick="showContactProfileByName('${escapeHTML(n)}')">
-${memberAvatar(n)}
-<div class="member-meta">
-<b>${escapeHTML(displayName(n))}</b>
-<small>${escapeHTML(lastSeenText(n))}</small>
-</div>
-</div>`).join("")}
-</div>
-${isChatCreator(chat)?`
-<div class="info-section">
-<h4>مدیریت</h4>
-<button class="tool-btn" onclick="renameChat()">✎ تغییر نام گفتگو</button>
-<button class="tool-btn" onclick="addChatMembers()">＋ افزودن عضو</button>
-<button class="tool-btn" onclick="deleteChat()">🗑 حذف گفتگو</button>
-</div>`:""}`;
+    const members = chat.members || [];
+
+    $("#info").innerHTML = `
+        ${chatAvatarHTML(chat)}
+
+        <h3>${escapeHTML(displayName(chat.name))}</h3>
+        <div class="subtitle">
+            ${chat.channel ? "کانال" : chat.group ? "گروه" : "گفتگوی خصوصی"}
+        </div>
+
+        <div class="info-section">
+            <h4>اطلاعات</h4>
+            <div class="info-stat">
+                <span>تعداد پیام‌ها</span>
+                <span>${chat.messages.length}</span>
+            </div>
+            <div class="info-stat">
+                <span>اعضا</span>
+                <span>${members.length}</span>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h4>اعضای گفتگو</h4>
+
+            ${members.map(name => `
+                <div class="member-card"
+                    onclick="showContactProfileByName('${escapeHTML(name)}')">
+                    ${memberAvatar(name)}
+
+                    <div class="member-meta">
+                        <b>${escapeHTML(displayName(name))}</b>
+                        <small>${escapeHTML(lastSeenText(name))}</small>
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+
+        ${isChatCreator(chat) ? `
+            <div class="info-section">
+                <h4>مدیریت</h4>
+                <button class="tool-btn" onclick="renameChat()">✎ تغییر نام گفتگو</button>
+                <button class="tool-btn" onclick="addChatMembers()">＋ افزودن عضو</button>
+                <button class="tool-btn" onclick="deleteChat()">🗑 حذف گفتگو</button>
+            </div>
+        ` : ""}
+    `;
 }
-function renameChat(){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat||!isChatCreator(chat))return;
-const name=prompt("نام جدید:",chat.name);
-if(!name||name.trim().length<2)return;
-chat.name=name.trim();
-saveChats();drawList();openInfo();
+
+function renameChat() {
+    const chat = chats.find(item => item.id === currentChat);
+
+    if (!chat || !isChatCreator(chat)) return;
+
+    const name = prompt("نام جدید:", chat.name);
+
+    if (!name || name.trim().length < 2) return;
+
+    chat.name = name.trim();
+    saveChats();
+    drawList();
+    openInfo();
 }
-function addChatMembers(){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat||!isChatCreator(chat))return;
-const available=getMembers().filter(n=>!(chat.members||[]).includes(n));
-if(!available.length){toast("عضو دیگری برای افزودن وجود ندارد.");return;}
-const selected=prompt("نام اعضا را با ویرگول جدا کن:\n"+available.join("، "));
-if(!selected)return;
-selected.split(/[,،]/).map(n=>n.trim()).filter(Boolean).forEach(n=>{
-if(available.includes(n)&&!chat.members.includes(n))chat.members.push(n);
-});
-saveChats();openInfo();
+
+function addChatMembers() {
+    const chat = chats.find(item => item.id === currentChat);
+
+    if (!chat || !isChatCreator(chat)) return;
+
+    const available = getMembers().filter(name =>
+        !(chat.members || []).includes(name)
+    );
+
+    if (!available.length) {
+        toast("عضو دیگری برای افزودن وجود ندارد.");
+        return;
+    }
+
+    const selected = prompt("نام اعضا را با ویرگول جدا کن:\n" + available.join("، "));
+    if (!selected) return;
+
+    selected.split(/[,،]/).map(name => name.trim()).filter(Boolean).forEach(name => {
+        if (available.includes(name) && !chat.members.includes(name)) {
+            chat.members.push(name);
+        }
+    });
+
+    saveChats();
+    openInfo();
 }
-function deleteChat(){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat||!isChatCreator(chat))return;
-if(!confirm("این گفتگو حذف شود؟"))return;
-chats=chats.filter(c=>c.id!==currentChat);
-currentChat=null;saveChats();drawList();
-$("#main").innerHTML='<div style="margin:auto;text-align:center;color:var(--muted)">گفتگو حذف شد.</div>';
-$("#app").classList.remove("info-open");
+
+function deleteChat() {
+    const chat = chats.find(item => item.id === currentChat);
+
+    if (!chat || !isChatCreator(chat)) return;
+    if (!confirm("این گفتگو حذف شود؟")) return;
+
+    chats = chats.filter(item => item.id !== currentChat);
+    currentChat = null;
+
+    saveChats();
+    drawList();
+
+    $("#main").innerHTML =
+        '<div style="margin:auto;text-align:center;color:var(--muted)">گفتگو حذف شد.</div>';
+
+    $("#app").classList.remove("info-open");
 }
 
 /* بازکردن گفتگو و پیام‌ها */
-function openChat(id){
-const chat=chats.find(c=>c.id===id);
-if(!chat)return;
-currentChat=id;
-chat.unread=0;
-$("#app").classList.add("chat-open");
-saveChats();
-drawList();
-drawMessages();
+function openChat(id) {
+    const chat = chats.find(item => item.id === id);
+    if (!chat) return;
+
+    currentChat = id;
+    chat.unread = 0;
+
+    $("#app").classList.add("chat-open");
+
+    saveChats();
+    drawList();
+    drawMessages();
 }
-function drawMessages(){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat)return;
-$("#main").innerHTML=`
-<div class="chat-header">
-<button class="icon-btn back-btn" onclick="backToList()">‹</button>
-${chatAvatarHTML(chat,true)}
-<div class="chat-info">
-<b>${escapeHTML(displayName(chat.name))}</b>
-<small>${chat.channel?"کانال":chat.group?"گروه":memberIsOnline(chat.name)?"آنلاین":"گفتگوی خصوصی"}</small>
-</div>
-<div class="header-actions">
-<button class="icon-btn" onclick="startCall('audio')">☎</button>
-<button class="icon-btn" onclick="startCall('video')">📹</button>
-<button class="icon-btn" onclick="openInfo()">ⓘ</button>
-</div>
-</div>
-<div class="messages" id="messages">
-<div class="day-divider">امروز</div>
-${chat.messages.map(message=>messageHTML(message,chat)).join("")}
-</div>
-<div class="composer">
-<div id="editingBar" class="editing-bar hidden"><span>در حال ویرایش پیام</span><button onclick="cancelEdit()">✕</button></div>
-<div id="replyPreview" class="reply-preview hidden"></div>
-<div class="composer-row">
-<button class="icon-btn" title="پیوست" onclick="toggleAttachMenu()">＋</button>
-<button class="icon-btn" title="ایموجی" onclick="toggleEmojiPanel()">☺</button>
-<input id="messageInput" class="message-input" placeholder="پیام بنویس..." onkeydown="if(event.key==='Enter')sendMessage()">
-<button class="icon-btn send-btn" onclick="sendMessage()">➤</button>
-</div>
-<div id="attachMenu" class="attach-menu hidden">
-<button onclick="chooseAttachment('image')">🖼 عکس</button>
-<button onclick="chooseAttachment('video')">🎬 ویدیو</button>
-<button onclick="chooseAttachment('file')">📎 فایل</button>
-<button onclick="recordAudio()">🎙 ضبط صدا</button>
-</div>
-<div id="emojiPanel" class="emoji-panel hidden">
-${["😀","😂","😍","🥰","😎","🤔","😭","🔥","❤️","👍","👎","🎉","👏","🙏","💯","✨","🚀","💜","😅","🙌","😉","🤝","💡","⭐"].map(e=>`<button onclick="insertEmoji('${e}')">${e}</button>`).join("")}
-</div>
-<input type="file" id="attachmentInput" class="hidden">
-</div>`;
-$("#attachmentInput").addEventListener("change",handleAttachment);
-$("#messages").scrollTop=$("#messages").scrollHeight;
+
+function drawMessages() {
+    const chat = chats.find(item => item.id === currentChat);
+    if (!chat) return;
+
+    $("#main").innerHTML = `
+        <div class="chat-header">
+            <button class="icon-btn back-btn" onclick="backToList()">‹</button>
+
+            ${chatAvatarHTML(chat, true)}
+
+            <div class="chat-info">
+                <b>${escapeHTML(displayName(chat.name))}</b>
+                <small>
+                    ${chat.channel ? "کانال" : chat.group ? "گروه" :
+                        memberIsOnline(chat.name) ? "آنلاین" : "گفتگوی خصوصی"}
+                </small>
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-btn" onclick="startCall('audio')">☎</button>
+                <button class="icon-btn" onclick="startCall('video')">📹</button>
+                <button class="icon-btn" onclick="openInfo()">ⓘ</button>
+            </div>
+        </div>
+
+        <div class="messages" id="messages">
+            <div class="day-divider">امروز</div>
+            ${chat.messages.map(message => messageHTML(message, chat)).join("")}
+        </div>
+
+        <div class="composer">
+            <div id="editingBar" class="editing-bar hidden">
+                <span>در حال ویرایش پیام</span>
+                <button onclick="cancelEdit()">✕</button>
+            </div>
+
+            <div id="replyPreview" class="reply-preview hidden"></div>
+            <div id="voiceRecordingLabel" class="voice-recording-label hidden">● در حال ضبط صدا...</div>
+
+            <div id="voicePreview" class="voice-preview hidden"></div>
+
+            <div class="composer-row">
+                <button class="icon-btn" title="پیوست" onclick="toggleAttachMenu()">＋</button>
+                <button class="icon-btn" title="ایموجی" onclick="toggleEmojiPanel()">☺</button>
+
+                <input id="messageInput" class="message-input"
+                    placeholder="پیام بنویس..."
+                    oninput="updateComposerButton()"
+                    onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendMessage()}">
+
+                <button id="composerAction" class="icon-btn voice-btn"
+                    title="ضبط ویس" onclick="composerActionClick()">🎙</button>
+            </div>
+
+            <div id="attachMenu" class="attach-menu hidden">
+                <button onclick="chooseAttachment('image')">🖼 عکس</button>
+                <button onclick="chooseAttachment('video')">🎬 ویدیو</button>
+                <button onclick="chooseAttachment('file')">📎 فایل</button>
+            </div>
+
+            <div id="emojiPanel" class="emoji-panel hidden">
+                ${["😀","😂","😍","🥰","😎","🤔","😭","🔥","❤️","👍","👎","🎉","👏","🙏","💯","✨","🚀","💜","😅","🙌","😉","🤝","💡","⭐"]
+                    .map(emoji => `<button onclick="insertEmoji('${emoji}')">${emoji}</button>`)
+                    .join("")}
+            </div>
+
+            <input type="file" id="attachmentInput" class="hidden">
+        </div>
+    `;
+
+    $("#attachmentInput").addEventListener("change", handleAttachment);
+    updateComposerButton();
+    $("#messages").scrollTop = $("#messages").scrollHeight;
 }
-function backToList(){
-$("#app").classList.remove("chat-open");
+
+function backToList() {
+    $("#app").classList.remove("chat-open");
 }
-function messageHTML(message,chat){
-return `
-<div class="message ${message.mine?"mine":""}" id="message-${message.id}">
-${message.sender&&!message.mine?`<div class="sender">${escapeHTML(message.sender)}</div>`:""}
-${message.reply?`<div class="reply-quote" onclick="jumpToMessage(${message.reply.id})"><b>${escapeHTML(message.reply.sender||"پیام")}</b>${escapeHTML(message.reply.text||"پیام پیوست‌شده")}</div>`:""}
-${message.type==="image"?`<img src="${message.url}" style="max-width:100%;border-radius:10px" alt="تصویر">`:""}
-${message.type==="video"?`<video src="${message.url}" controls style="max-width:100%;border-radius:10px"></video>`:""}
-${message.type==="audio"?`<audio src="${message.url}" controls></audio>`:""}
-${message.type==="file"?`<a href="${message.url}" download="${escapeHTML(message.name||"file")}">📎 ${escapeHTML(message.name||"فایل")}</a>`:""}
-${message.text?`<div class="message-text">${escapeHTML(message.text)}</div>`:""}
-<div class="message-meta"><span>${escapeHTML(message.time||"")}</span>${message.mine?"<span>✓✓</span>":""}</div>
-<div class="message-actions">
-<button onclick="replyMessage(${message.id})" title="پاسخ">↩</button>
-<button onclick="copyMessage(${message.id})" title="کپی">▢</button>
-${message.mine?`<button onclick="editMessage(${message.id})" title="ویرایش">✎</button><button onclick="deleteMessage(${message.id})" title="حذف">🗑</button>`:""}
-</div>
-</div>`;
+
+/* نمایش پیام */
+function messageHTML(message, chat) {
+    let mediaHTML = "";
+
+    if (message.type === "image") {
+        mediaHTML = `
+            <img src="${message.url}" class="message-media message-image"
+                alt="تصویر پیام" onclick="openImageViewer(${message.id})">
+            <div class="media-tools">
+                <button onclick="downloadMessageMedia(${message.id})">⬇ ذخیره عکس</button>
+            </div>
+        `;
+    }
+
+    if (message.type === "video") {
+        mediaHTML = `
+            <video src="${message.url}" controls class="message-media"></video>
+            <div class="media-tools">
+                <button onclick="downloadMessageMedia(${message.id})">⬇ ذخیره ویدیو</button>
+            </div>
+        `;
+    }
+
+    if (message.type === "audio") {
+        mediaHTML = `
+            <audio src="${message.url}" controls></audio>
+            <div class="media-tools">
+                <button onclick="downloadMessageMedia(${message.id})">⬇ ذخیره ویس</button>
+            </div>
+        `;
+    }
+
+    if (message.type === "file") {
+        mediaHTML = `
+            <div class="media-tools">
+                <span>📎 ${escapeHTML(message.name || "فایل")}</span>
+                <button onclick="downloadMessageMedia(${message.id})">⬇ ذخیره فایل</button>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="message ${message.mine ? "mine" : ""}" id="message-${message.id}">
+            ${message.sender && !message.mine
+                ? `<div class="sender">${escapeHTML(message.sender)}</div>`
+                : ""}
+
+            ${message.reply ? `
+                <div class="reply-quote" onclick="jumpToMessage(${message.reply.id})">
+                    <b>${escapeHTML(message.reply.sender || "پیام")}</b>
+                    ${escapeHTML(message.reply.text || "پیام پیوست‌شده")}
+                </div>
+            ` : ""}
+
+            ${mediaHTML}
+
+            ${message.text
+                ? `<div class="message-text">${escapeHTML(message.text)}</div>`
+                : ""}
+
+            <div class="message-meta">
+                <span>${escapeHTML(message.time || "")}</span>
+                ${message.edited ? "<span>ویرایش‌شده</span>" : ""}
+                ${message.mine ? "<span>✓✓</span>" : ""}
+            </div>
+
+            <div class="message-actions">
+                <button onclick="replyMessage(${message.id})" title="پاسخ">↩ پاسخ</button>
+                <button onclick="copyMessage(${message.id})" title="کپی متن">▢ کپی</button>
+                ${message.mine ? `
+                    <button onclick="editMessage(${message.id})" title="ویرایش">✎ ویرایش</button>
+                    <button onclick="deleteMessage(${message.id})" title="حذف">🗑 حذف</button>
+                ` : ""}
+            </div>
+        </div>
+    `;
 }
-function addMessage(message){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat)return;
-chat.messages.push({id:++nextID,time:new Date().toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}),...message});
-saveChats();drawMessages();drawList();
+
+function addMessage(message) {
+    const chat = chats.find(item => item.id === currentChat);
+    if (!chat) return;
+
+    chat.messages.push({
+        id: ++nextID,
+        time: new Date().toLocaleTimeString("fa-IR", {
+            hour: "2-digit",
+            minute: "2-digit"
+        }),
+        ...message
+    });
+
+    saveChats();
+    drawMessages();
+    drawList();
 }
-function sendMessage(){
-const input=$("#messageInput");
-if(!input)return;
-const text=input.value.trim();
-if(!text)return;
-const message={mine:true,text,sender:currentUser.name};
-if(replyingTo){
-const chat=chats.find(c=>c.id===currentChat);
-const original=chat?.messages.find(m=>m.id===replyingTo);
-if(original)message.reply={id:original.id,sender:original.sender||currentUser.name,text:original.text||original.name||"پیام"};
+
+function sendMessage() {
+    const input = $("#messageInput");
+    if (!input) return;
+
+    const text = input.value.trim();
+    if (!text) return;
+
+    if (editingMessage !== null) {
+        const chat = chats.find(item => item.id === currentChat);
+        const message = chat?.messages.find(item => item.id === editingMessage);
+
+        if (message) {
+            message.text = text;
+            message.edited = true;
+        }
+
+        editingMessage = null;
+        saveChats();
+        drawMessages();
+        drawList();
+        toast("پیام ویرایش شد.");
+        return;
+    }
+
+    const message = {
+        mine: true,
+        text,
+        sender: currentUser.name
+    };
+
+    if (replyingTo) {
+        const chat = chats.find(item => item.id === currentChat);
+        const original = chat?.messages.find(item => item.id === replyingTo);
+
+        if (original) {
+            message.reply = {
+                id: original.id,
+                sender: original.sender || currentUser.name,
+                text: original.text || original.name || "پیام"
+            };
+        }
+    }
+
+    replyingTo = null;
+    addMessage(message);
 }
-replyingTo=null;
-addMessage(message);
+
+function replyMessage(id) {
+    const chat = chats.find(item => item.id === currentChat);
+    const message = chat?.messages.find(item => item.id === id);
+    if (!message) return;
+
+    replyingTo = id;
+
+    const preview = $("#replyPreview");
+
+    preview.innerHTML = `
+        <span>
+            پاسخ به: ${escapeHTML(message.sender || "پیام شما")}<br>
+            ${escapeHTML(message.text || message.name || "پیوست")}
+        </span>
+        <button onclick="cancelReply()">✕</button>
+    `;
+
+    preview.classList.remove("hidden");
+    $("#messageInput").focus();
 }
-function replyMessage(id){
-const chat=chats.find(c=>c.id===currentChat);
-const message=chat?.messages.find(m=>m.id===id);
-if(!message)return;
-replyingTo=id;
-const preview=$("#replyPreview");
-preview.innerHTML=`<span>پاسخ به: ${escapeHTML(message.sender||"پیام شما")}<br>${escapeHTML(message.text||message.name||"پیوست")}</span><button onclick="cancelReply()">✕</button>`;
-preview.classList.remove("hidden");
-$("#messageInput").focus();
+
+function cancelReply() {
+    replyingTo = null;
+    $("#replyPreview")?.classList.add("hidden");
 }
-function cancelReply(){
-replyingTo=null;
-$("#replyPreview")?.classList.add("hidden");
+
+function jumpToMessage(id) {
+    const element = $("#message-" + id);
+
+    if (element) {
+        element.scrollIntoView({ behavior: "smooth", block: "center" });
+        element.classList.add("message-highlight");
+
+        setTimeout(() => {
+            element.classList.remove("message-highlight");
+        }, 1500);
+    }
 }
-function jumpToMessage(id){
-const el=$("#message-"+id);
-if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("message-highlight");setTimeout(()=>el.classList.remove("message-highlight"),1500);}
+
+/* کپی پیام با پشتیبانی از مرورگرهایی که Clipboard API ندارند */
+async function copyMessage(id) {
+    const chat = chats.find(item => item.id === currentChat);
+    const message = chat?.messages.find(item => item.id === id);
+    if (!message) return;
+
+    const text = message.text || message.name || "";
+
+    if (!text) {
+        toast("این پیام متن قابل کپی ندارد.");
+        return;
+    }
+
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            const successful = document.execCommand("copy");
+            area.remove();
+
+            if (!successful) throw new Error("Copy failed");
+        }
+
+        toast("کپی شد.");
+    } catch (e) {
+        toast("کپی انجام نشد.");
+    }
 }
-function copyMessage(id){
-const chat=chats.find(c=>c.id===currentChat);
-const m=chat?.messages.find(m=>m.id===id);
-if(!m)return;
-navigator.clipboard?.writeText(m.text||m.name||"").then(()=>toast("کپی شد.")).catch(()=>toast("کپی انجام نشد."));
+
+function editMessage(id) {
+    const chat = chats.find(item => item.id === currentChat);
+    const message = chat?.messages.find(item => item.id === id);
+
+    if (!message || !message.mine) return;
+
+    editingMessage = id;
+    $("#messageInput").value = message.text || "";
+    $("#editingBar").classList.remove("hidden");
+    updateComposerButton();
+    $("#messageInput").focus();
 }
-function editMessage(id){
-const chat=chats.find(c=>c.id===currentChat);
-const m=chat?.messages.find(m=>m.id===id);
-if(!m||!m.mine)return;
-editingMessage=id;
-$("#messageInput").value=m.text||"";
-$("#editingBar").classList.remove("hidden");
-$("#messageInput").focus();
+
+function cancelEdit() {
+    editingMessage = null;
+
+    if ($("#messageInput")) {
+        $("#messageInput").value = "";
+        updateComposerButton();
+    }
+
+    $("#editingBar")?.classList.add("hidden");
 }
-function cancelEdit(){
-editingMessage=null;
-$("#messageInput").value="";
-$("#editingBar").classList.add("hidden");
+
+function deleteMessage(id) {
+    const chat = chats.find(item => item.id === currentChat);
+    if (!chat) return;
+
+    if (!confirm("پیام حذف شود؟")) return;
+
+    chat.messages = chat.messages.filter(message => message.id !== id);
+
+    saveChats();
+    drawMessages();
+    drawList();
 }
-function deleteMessage(id){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat)return;
-if(!confirm("پیام حذف شود؟"))return;
-chat.messages=chat.messages.filter(m=>m.id!==id);
-saveChats();drawMessages();drawList();
+
+/* دانلود فایل رسانه‌ای */
+function downloadMessageMedia(id) {
+    const chat = chats.find(item => item.id === currentChat);
+    const message = chat?.messages.find(item => item.id === id);
+
+    if (!message || !message.url) {
+        toast("فایل پیدا نشد.");
+        return;
+    }
+
+    const extension = {
+        image: "jpg",
+        video: "mp4",
+        audio: "webm"
+    };
+
+    const defaultName = message.name ||
+        `sylora-${message.type || "file"}.${extension[message.type] || "bin"}`;
+
+    const link = document.createElement("a");
+    link.href = message.url;
+    link.download = defaultName;
+    link.style.display = "none";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    toast("دانلود فایل شروع شد.");
 }
-function toggleAttachMenu(){$("#attachMenu").classList.toggle("hidden");}
-function toggleEmojiPanel(){$("#emojiPanel").classList.toggle("hidden");}
-function insertEmoji(emoji){
-const input=$("#messageInput");
-input.value+=emoji;input.focus();
+
+/* نمایش عکس تمام‌صفحه و زوم */
+function openImageViewer(id) {
+    const chat = chats.find(item => item.id === currentChat);
+    const message = chat?.messages.find(item => item.id === id);
+
+    if (!message || message.type !== "image") return;
+
+    imageZoom = 1;
+    $("#viewerImage").src = message.url;
+    $("#viewerImage").style.transform = "scale(1)";
+    $("#imageViewer").classList.remove("hidden");
 }
-function chooseAttachment(type){
-pendingFileType=type;
-const input=$("#attachmentInput");
-input.accept=type==="image"?"image/*":type==="video"?"video/*":"*/*";
-input.click();
-$("#attachMenu").classList.add("hidden");
+
+function closeImageViewer() {
+    $("#imageViewer").classList.add("hidden");
+    $("#viewerImage").src = "";
+    imageZoom = 1;
 }
-async function handleAttachment(event){
-const file=event.target.files[0];
-if(!file)return;
-const url=URL.createObjectURL(file);
-let type=pendingFileType;
-let text="";
-if(type==="image"||type==="video"){
-const caption=prompt("توضیح یا کپشن (اختیاری):","");
-if(caption===null)return;
-text=caption.trim();
+
+function changeImageZoom(amount) {
+    imageZoom = Math.max(.5, Math.min(4, imageZoom + amount));
+    $("#viewerImage").style.transform = `scale(${imageZoom})`;
 }
-addMessage({mine:true,type,url,name:file.name,text,sender:currentUser.name});
-event.target.value="";
+
+function resetImageZoom() {
+    imageZoom = 1;
+    $("#viewerImage").style.transform = "scale(1)";
 }
-async function recordAudio(){
-if(!navigator.mediaDevices?.getUserMedia){toast("ضبط صدا در این مرورگر پشتیبانی نمی‌شود.");return;}
-try{
-const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-const recorder=new MediaRecorder(stream);
-const chunks=[];
-recorder.ondataavailable=e=>chunks.push(e.data);
-recorder.onstop=()=>{
-const blob=new Blob(chunks,{type:"audio/webm"});
-const url=URL.createObjectURL(blob);
-addMessage({mine:true,type:"audio",url,name:"voice.webm",sender:currentUser.name});
-stream.getTracks().forEach(t=>t.stop());
-};
-recorder.start();
-toast("ضبط صدا شروع شد؛ برای پایان دوباره دکمه ضبط را بزن.");
-recording=recorder;
-setTimeout(()=>{if(recording?.state==="recording"){recording.stop();recording=null;}},30000);
-}catch(e){toast("دسترسی به میکروفون ممکن نشد.");}
+
+/* پیوست و ایموجی */
+function toggleAttachMenu() {
+    $("#attachMenu").classList.toggle("hidden");
+    $("#emojiPanel").classList.add("hidden");
+}
+
+function toggleEmojiPanel() {
+    $("#emojiPanel").classList.toggle("hidden");
+    $("#attachMenu").classList.add("hidden");
+}
+
+function insertEmoji(emoji) {
+    const input = $("#messageInput");
+    if (!input) return;
+
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    const value = input.value;
+
+    input.value = value.slice(0, start) + emoji + value.slice(end);
+    input.focus();
+
+    const cursor = start + emoji.length;
+    input.setSelectionRange(cursor, cursor);
+
+    updateComposerButton();
+}
+
+function chooseAttachment(type) {
+    pendingFileType = type;
+
+    const input = $("#attachmentInput");
+    input.accept = type === "image"
+        ? "image/*"
+        : type === "video"
+            ? "video/*"
+            : "*/*";
+
+    input.click();
+    $("#attachMenu").classList.add("hidden");
+}
+
+async function handleAttachment(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+    const type = pendingFileType;
+
+    let text = "";
+
+    if (type === "image" || type === "video") {
+        const caption = prompt("توضیح یا کپشن (اختیاری):", "");
+        if (caption === null) {
+            URL.revokeObjectURL(url);
+            event.target.value = "";
+            return;
+        }
+
+        text = caption.trim();
+    }
+
+    addMessage({
+        mine: true,
+        type,
+        url,
+        name: file.name,
+        text,
+        sender: currentUser.name
+    });
+
+    event.target.value = "";
+}
+
+/* تغییر خودکار دکمه میکروفون و ارسال */
+function updateComposerButton() {
+    const input = $("#messageInput");
+    const button = $("#composerAction");
+
+    if (!input || !button) return;
+
+    const hasText = input.value.trim().length > 0;
+
+    if (hasText) {
+        button.textContent = "➤";
+        button.title = "ارسال پیام";
+        button.classList.remove("voice-btn", "recording");
+        button.classList.add("send-btn");
+    } else {
+        button.textContent = recording?.state === "recording" ? "■" : "🎙";
+        button.title = recording?.state === "recording" ? "پایان ضبط" : "ضبط ویس";
+        button.classList.remove("send-btn");
+        button.classList.add("voice-btn");
+
+        if (recording?.state === "recording") {
+            button.classList.add("recording");
+        } else {
+            button.classList.remove("recording");
+        }
+    }
+}
+
+function composerActionClick() {
+    const input = $("#messageInput");
+
+    if (input && input.value.trim()) {
+        sendMessage();
+    } else {
+        recordAudio();
+    }
+}
+
+/* ضبط ویس با امکان گوش‌دادن پیش از ارسال */
+async function recordAudio() {
+    if (recording?.state === "recording") {
+        recording.stop();
+        return;
+    }
+
+    if (pendingAudioBlob) {
+        toast("ابتدا ویس فعلی را ارسال یا لغو کن.");
+        return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+        toast("ضبط صدا در این مرورگر پشتیبانی نمی‌شود.");
+        return;
+    }
+
+    try {
+        recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm")
+            ? "audio/webm"
+            : "";
+
+        const recorder = new MediaRecorder(
+            recordingStream,
+            mimeType ? { mimeType } : undefined
+        );
+
+        const chunks = [];
+
+        recorder.ondataavailable = event => {
+            if (event.data && event.data.size > 0) {
+                chunks.push(event.data);
+            }
+        };
+
+        recorder.onstop = () => {
+            const blob = new Blob(chunks, {
+                type: recorder.mimeType || "audio/webm"
+            });
+
+            recordingStream?.getTracks().forEach(track => track.stop());
+            recordingStream = null;
+            recording = null;
+
+            if (blob.size > 0) {
+                pendingAudioBlob = blob;
+                pendingAudioUrl = URL.createObjectURL(blob);
+                showVoicePreview();
+                toast("ویس آماده است؛ قبل از ارسال می‌توانی گوش بدهی.");
+            }
+
+            $("#voiceRecordingLabel")?.classList.add("hidden");
+            updateComposerButton();
+        };
+
+        recorder.start();
+        recording = recorder;
+
+        $("#voiceRecordingLabel").classList.remove("hidden");
+        updateComposerButton();
+        toast("ضبط ویس شروع شد؛ برای پایان دوباره دکمه میکروفون را بزن.");
+
+        window.voiceRecordingTimeout = setTimeout(() => {
+            if (recording === recorder && recorder.state === "recording") {
+                recorder.stop();
+            }
+        }, 60000);
+
+    } catch (e) {
+        recordingStream?.getTracks().forEach(track => track.stop());
+        recordingStream = null;
+        recording = null;
+        updateComposerButton();
+        toast("دسترسی به میکروفون ممکن نشد.");
+    }
+}
+
+function showVoicePreview() {
+    const preview = $("#voicePreview");
+
+    if (!pendingAudioUrl || !preview) return;
+
+    preview.innerHTML = `
+        <audio src="${pendingAudioUrl}" controls></audio>
+        <button class="voice-send" onclick="sendVoiceMessage()">ارسال ویس</button>
+        <button onclick="cancelVoicePreview()">لغو</button>
+    `;
+
+    preview.classList.remove("hidden");
+}
+
+function sendVoiceMessage() {
+    if (!pendingAudioBlob || !pendingAudioUrl) return;
+
+    addMessage({
+        mine: true,
+        type: "audio",
+        url: pendingAudioUrl,
+        name: "voice.webm",
+        sender: currentUser.name
+    });
+
+    pendingAudioBlob = null;
+    pendingAudioUrl = null;
+
+    $("#voicePreview")?.classList.add("hidden");
+    $("#voicePreview").innerHTML = "";
+    updateComposerButton();
+
+    toast("ویس ارسال شد.");
+}
+
+function cancelVoicePreview() {
+    if (pendingAudioUrl) {
+        URL.revokeObjectURL(pendingAudioUrl);
+    }
+
+    pendingAudioUrl = null;
+    pendingAudioBlob = null;
+
+    $("#voicePreview")?.classList.add("hidden");
+    $("#voicePreview").innerHTML = "";
+    updateComposerButton();
+
+    toast("ویس لغو شد.");
 }
 
 /* تماس آزمایشی */
-async function startCall(type){
-const chat=chats.find(c=>c.id===currentChat);
-if(!chat)return;
-$("#callName").textContent=displayName(chat.name);
-$("#callAvatar").textContent=chat.group?"👥":"👤";
-$("#callStatus").textContent=type==="video"?"تماس تصویری آزمایشی":"تماس صوتی آزمایشی";
-$("#call").classList.remove("hidden");
-try{
-callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:type==="video"});
-$("#localVideo").srcObject=callStream;
-$("#localVideo").style.display=type==="video"?"block":"none";
-}catch(e){
-toast("دسترسی به دوربین یا میکروفون ممکن نشد.");
+async function startCall(type) {
+    const chat = chats.find(item => item.id === currentChat);
+    if (!chat) return;
+
+    $("#callName").textContent = displayName(chat.name);
+    $("#callAvatar").textContent = chat.group ? "👥" : "👤";
+    $("#callStatus").textContent =
+        type === "video" ? "تماس تصویری آزمایشی" : "تماس صوتی آزمایشی";
+
+    $("#call").classList.remove("hidden");
+
+    try {
+        callStream = await navigator.mediaDevices.getUserMedia({
+            audio: true,
+            video: type === "video"
+        });
+
+        $("#localVideo").srcObject = callStream;
+        $("#localVideo").style.display = type === "video" ? "block" : "none";
+        $("#remoteVideo").style.display = "none";
+
+    } catch (e) {
+        toast("دسترسی به دوربین یا میکروفون ممکن نشد.");
+    }
 }
+
+function toggleMute() {
+    muted = !muted;
+
+    callStream?.getAudioTracks().forEach(track => {
+        track.enabled = !muted;
+    });
+
+    toast(muted ? "میکروفون خاموش شد." : "میکروفون روشن شد.");
 }
-function toggleMute(){
-muted=!muted;
-callStream?.getAudioTracks().forEach(t=>t.enabled=!muted);
-toast(muted?"میکروفون خاموش شد.":"میکروفون روشن شد.");
+
+function toggleVideo() {
+    const tracks = callStream?.getVideoTracks() || [];
+
+    if (!tracks.length) return;
+
+    tracks.forEach(track => {
+        track.enabled = !track.enabled;
+    });
+
+    toast(tracks[0].enabled ? "دوربین روشن شد." : "دوربین خاموش شد.");
 }
-function toggleVideo(){
-const tracks=callStream?.getVideoTracks()||[];
-if(!tracks.length)return;
-tracks.forEach(t=>t.enabled=!t.enabled);
-toast(tracks[0].enabled?"دوربین روشن شد.":"دوربین خاموش شد.");
-}
-function endCall(){
-callStream?.getTracks().forEach(t=>t.stop());
-callStream=null;
-$("#call").classList.add("hidden");
-$("#localVideo").srcObject=null;
-$("#remoteVideo").srcObject=null;
+
+function endCall() {
+    callStream?.getTracks().forEach(track => track.stop());
+    callStream = null;
+    muted = false;
+
+    $("#call").classList.add("hidden");
+    $("#localVideo").srcObject = null;
+    $("#remoteVideo").srcObject = null;
 }
 
 /* ساخت پروژه و صفحه‌گسترده */
-function openProject(index){
-const project=projects[index];
-if(!project)return;
-currentTab=2;
-$("#list").innerHTML=`
-<div class="project-heading">
-<h2>${escapeHTML(project.name)}</h2>
-<button class="tool-btn" onclick="drawList()">بازگشت</button>
-</div>
-<p class="subtitle">${escapeHTML(project.department)}</p>
-<div class="project-grid">
-${project.files.map((file,i)=>`
-<div class="project-card" onclick="openSheet(${index},${i})">
-<div class="project-icon">📊</div>
-<b>${escapeHTML(file)}</b>
-<p>صفحه‌گسترده</p>
-</div>`).join("")}
-</div>
-<div id="sheetContainer"></div>`;
-}
-function openSheet(projectIndex,fileIndex){
-const project=projects[projectIndex];
-if(!project)return;
-const key="madar-sheet-"+projectIndex+"-"+fileIndex;
-let rows;
-try{rows=JSON.parse(storageGet(key,"null"));}catch(e){rows=null;}
-if(!Array.isArray(rows)){
-rows=[
-["عنوان","وضعیت","مسئول"],
-["نمونه کار","در حال انجام","تیم"],
-["بررسی نهایی","شروع نشده","مدیر"]
-];
-}
-$("#sheetContainer").innerHTML=`
-<div class="sheet-card">
-<b>${escapeHTML(project.files[fileIndex])}</b>
-<div style="overflow-x:auto">
-<table>
-${rows.map((row,i)=>`
-<tr>${row.map(cell=>i===0
-?`<th>${escapeHTML(cell)}</th>`
-:`<td contenteditable="${project.editable}" onblur="saveSheetCell(${projectIndex},${fileIndex},this)">${escapeHTML(cell)}</td>`
-).join("")}</tr>`).join("")}
-</table>
-</div>
-</div>`;
-}
-function saveSheetCell(projectIndex,fileIndex,cell){
-if(!projects[projectIndex]?.editable)return;
-const key="madar-sheet-"+projectIndex+"-"+fileIndex;
-const table=cell.closest("table");
-const data=[...table.rows].map(row=>[...row.cells].map(c=>c.textContent));
-storageSet(key,JSON.stringify(data));
+function openProject(index) {
+    const project = projects[index];
+    if (!project) return;
+
+    currentTab = 2;
+
+    $("#list").innerHTML = `
+        <div class="project-heading">
+            <h2>${escapeHTML(project.name)}</h2>
+            <button class="tool-btn" onclick="drawList()">بازگشت</button>
+        </div>
+
+        <p class="subtitle">${escapeHTML(project.department || "عمومی")}</p>
+
+        <div class="project-grid">
+            ${(project.files || []).map((file, fileIndex) => `
+                <div class="project-card" onclick="openSheet(${index},${fileIndex})">
+                    <div class="project-icon">📊</div>
+                    <b>${escapeHTML(file)}</b>
+                    <p>صفحه‌گسترده</p>
+                </div>
+            `).join("")}
+        </div>
+
+        <div id="sheetContainer"></div>
+    `;
 }
 
-/* بستن پنل‌ها و ذخیره وضعیت */
-document.addEventListener("click",event=>{
-const emoji=$("#emojiPanel");
-if(emoji&&!event.target.closest("#emojiPanel")&&!event.target.closest("[title='ایموجی']")){
-emoji.classList.add("hidden");
+function openSheet(projectIndex, fileIndex) {
+    const project = projects[projectIndex];
+    if (!project) return;
+
+    const key = "madar-sheet-" + projectIndex + "-" + fileIndex;
+
+    let rows;
+
+    try {
+        rows = JSON.parse(storageGet(key, "null"));
+    } catch (e) {
+        rows = null;
+    }
+
+    if (!Array.isArray(rows)) {
+        rows = [
+            ["عنوان", "وضعیت", "مسئول"],
+            ["نمونه کار", "در حال انجام", "تیم"],
+            ["بررسی نهایی", "شروع نشده", "مدیر"]
+        ];
+    }
+
+    $("#sheetContainer").innerHTML = `
+        <div class="sheet-card">
+            <b>${escapeHTML(project.files[fileIndex])}</b>
+
+            <div style="overflow-x:auto">
+                <table>
+                    ${rows.map((row, rowIndex) => `
+                        <tr>
+                            ${row.map(cell => rowIndex === 0
+                                ? `<th>${escapeHTML(cell)}</th>`
+                                : `<td contenteditable="${project.editable}"
+                                    onblur="saveSheetCell(${projectIndex},${fileIndex},this)">${escapeHTML(cell)}</td>`
+                            ).join("")}
+                        </tr>
+                    `).join("")}
+                </table>
+            </div>
+        </div>
+    `;
 }
-const attach=$("#attachMenu");
-if(attach&&!event.target.closest("#attachMenu")&&!event.target.closest(".composer-row > .icon-btn")){
-attach.classList.add("hidden");
+
+function saveSheetCell(projectIndex, fileIndex, cell) {
+    if (!projects[projectIndex]?.editable) return;
+
+    const key = "madar-sheet-" + projectIndex + "-" + fileIndex;
+    const table = cell.closest("table");
+
+    const data = [...table.rows].map(row =>
+        [...row.cells].map(item => item.textContent)
+    );
+
+    storageSet(key, JSON.stringify(data));
 }
+
+/* بستن پنل‌ها */
+document.addEventListener("click", event => {
+    const emoji = $("#emojiPanel");
+
+    if (
+        emoji &&
+        !event.target.closest("#emojiPanel") &&
+        !event.target.closest("[title='ایموجی']")
+    ) {
+        emoji.classList.add("hidden");
+    }
+
+    const attach = $("#attachMenu");
+
+    if (
+        attach &&
+        !event.target.closest("#attachMenu") &&
+        !event.target.closest("[title='پیوست']")
+    ) {
+        attach.classList.add("hidden");
+    }
 });
 
-window.addEventListener("beforeunload",()=>{
-memberStatus[currentUser.name]={
-online:false,
-lastSeen:new Date().toLocaleString("fa-IR")
-};
-persistTools();
-saveChats();
+/* بزرگ‌نمایی عکس با چرخ ماوس */
+$("#imageViewer").addEventListener("wheel", event => {
+    if ($("#imageViewer").classList.contains("hidden")) return;
+
+    event.preventDefault();
+    changeImageZoom(event.deltaY < 0 ? 0.15 : -0.15);
+}, { passive: false });
+
+/* کلید Escape برای بستن عکس */
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeImageViewer();
+    }
+});
+
+/* ذخیره وضعیت */
+window.addEventListener("beforeunload", () => {
+    if (currentUser.name) {
+        memberStatus[currentUser.name] = {
+            online: false,
+            lastSeen: new Date().toLocaleString("fa-IR")
+        };
+    }
+
+    persistTools();
+    saveChats();
 });
 
 /* راه‌اندازی */
 readStoredData();
-if(storageGet("madar-profile-name","").trim().length>=2){
-enterWorkspace();
-}else{
-$("#login").classList.remove("hidden");
-$("#app").classList.add("hidden");
+
+if (storageGet("madar-profile-name", "").trim().length >= 2) {
+    enterWorkspace();
+} else {
+    $("#login").classList.remove("hidden");
+    $("#app").classList.add("hidden");
 }
 </script>
 </body>
